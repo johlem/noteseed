@@ -1,0 +1,6 @@
+node_modules/
+*.noteseed
+!examples/**/*.noteseed
+noteseed.html
+.env
+.DS_Store

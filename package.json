@@ -1,0 +1,32 @@
+{
+  "name": "@johlem/noteseed",
+  "version": "0.1.0",
+  "description": "Noteseed — plant notes, grow a brain. Turn a folder of markdown notes into a living brain map.",
+  "type": "module",
+  "bin": {
+    "noteseed": "bin/noteseed.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "template",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/noteseed.js build examples/notes -o docs/demo.html --title \"Noteseed demo\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "knowledge-graph",
+    "second-brain",
+    "markdown",
+    "notes",
+    "visualization",
+    "obsidian"
+  ],
+  "author": "Johnny Lemarquis",
+  "license": "Apache-2.0"
+}

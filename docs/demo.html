@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-92fIEMyhysc9MuBJ4keIIa/mSLnpSdvnrVdKx26jsxQ='; style-src 'sha256-Vtu9AJWuxWdiIcHGSQeGRhG4skH+KUZNHYe6uEyQJd8='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Noteseed demo · Noteseed</title>
+<style>
+:root{--bg:#0a0812;--panel:#110e1c;--line:rgba(182,156,255,.16);--text:#ece8ff;--muted:#a49dc4;--dim:#8a83ab;--accent:#b69cff;--ok:#86efac;--err:#fca5a5;
+--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--mono)}
+body{padding:18px 22px 22px}
+.wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:30px;height:30px;border:1px solid var(--accent);border-radius:7px;display:grid;place-items:center;color:var(--accent)}
+h1{margin:0;font:700 22px var(--sans);letter-spacing:-.01em}
+.tagline{color:var(--muted)}
+.sep{color:var(--dim)}
+#kb-title{color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid rgba(182,156,255,.2);border-radius:6px;padding:6px 10px;display:flex;gap:8px;align-items:center}
+.chip span{color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.layout{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.left{flex:1 1 240px;max-width:290px;min-width:220px}
+.right{flex:1 1 260px;max-width:330px;min-width:240px;display:flex;flex-direction:column;gap:16px}
+.right .panel:last-child{flex-grow:1}
+h2{margin:0;font:700 16px var(--sans)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ph small{color:var(--dim);font-size:11px}
+.theme{display:flex;flex-direction:column;gap:6px;width:100%;min-height:46px;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;color:var(--text);cursor:pointer;font:inherit}
+.theme:hover{border-color:rgba(182,156,255,.4)}
+.theme.on{background:rgba(182,156,255,.14)}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+.sw{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px}
+.bar{display:block;width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:2px}
+.bar>i{display:block;height:3px;border-radius:2px;background:var(--accent);transition:width .3s}
+.count{color:var(--muted)}
+.hint{margin:4px 0 0;color:var(--dim);font-size:11px}
+.entry{display:flex;gap:10px;align-items:flex-start;border-top:1px solid rgba(255,255,255,.05);padding-top:8px}
+.entry time{color:var(--dim);font-size:11px;width:78px;flex-shrink:0;padding-top:1px}
+.entry .dot{margin-top:5px;flex-shrink:0}
+.entry small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.stage{flex:999 1 560px;min-width:0;position:relative;height:clamp(440px,68vh,760px);background:radial-gradient(ellipse at 50% 40%,#171127 0%,var(--bg) 70%);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.ov{position:absolute;pointer-events:none;font-size:11px;color:var(--dim)}
+.ov.tl{top:14px;left:16px}.ov.tr{top:14px;right:16px;text-align:right;line-height:1.6}
+.ov.bc{bottom:12px;left:0;right:0;text-align:center;letter-spacing:.12em}
+.ov b{display:block;font:700 16px var(--sans);color:var(--text);margin-bottom:4px}
+#gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,18,.82);padding:20px}
+#gate[hidden]{display:none}
+.card{width:min(420px,100%);background:var(--panel);border:1px solid rgba(182,156,255,.35);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font:700 18px var(--sans)}
+.card p{margin:0;color:var(--muted)}
+.card label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}
+input[type=password]{background:#0a0812;border:1px solid rgba(182,156,255,.3);border-radius:6px;color:var(--text);padding:10px;font:inherit;min-height:44px}
+input[type=password]:focus,button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--err);min-height:1.2em;margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:transparent;color:var(--text);border:1px solid rgba(182,156,255,.35);border-radius:6px;padding:0 14px;min-height:44px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#0a0812;border-color:var(--accent);font-weight:700}
+.btn:disabled{opacity:.5;cursor:wait}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--dim);font-size:11px}
+.timeline{display:flex;align-items:center;gap:10px;flex:1 1 320px}
+input[type=range]{flex:1;accent-color:var(--accent);min-height:44px}
+#tl-label{min-width:120px}
+@media (max-width:640px){footer .btns,footer .timeline{flex:1 1 100%;min-width:0;flex-wrap:wrap}input[type=range]{min-width:0}.left,.right{max-width:none;flex-basis:100%}}
+.credit{margin:0;width:100%;text-align:center;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.credit a{color:var(--accent)}.credit a:hover{color:#d9ccff}
+.drop #gate .card{border-style:dashed;border-color:var(--accent)}
+body.embed{padding:0}
+body.embed header,body.embed .left,body.embed .right,body.embed footer{display:none}
+body.embed .stage{height:100vh;border:0;border-radius:0}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◆</div>
+    <h1>Noteseed</h1>
+    <span class="tagline">plant notes, grow a brain</span>
+    <span class="sep">·</span>
+    <span id="kb-title">no knowledge loaded</span>
+  </div>
+  <div class="chips">
+    <div class="chip"><span>notes</span><strong id="st-notes">0</strong></div>
+    <div class="chip"><span>links</span><strong id="st-links">0</strong></div>
+    <div class="chip"><span>themes</span><strong id="st-themes">0</strong></div>
+    <div class="chip"><i class="dot" aria-hidden="true"></i><span>latest</span><strong id="st-date">—</strong></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel left" aria-label="Themes">
+    <div class="ph"><h2>Themes</h2><small>click to isolate</small></div>
+    <div id="themes"></div>
+    <p class="hint">Each note is a node. Notes that share a notion, or link to each other, are connected.</p>
+  </aside>
+
+  <section class="stage" aria-label="Knowledge brain">
+    <canvas id="brain" role="img" aria-label="Particle brain: each coloured point is a note, each arc a shared notion"></canvas>
+    <div class="ov tl"><b>Knowledge map</b>● grows with every note added</div>
+    <div class="ov tr"><div id="ov-nodes">nodes 0</div><div id="ov-links">links 0</div><div id="ov-focus">focus · all</div></div>
+    <div class="ov bc">themes · notes · notions · links</div>
+    <div id="gate" hidden>
+      <form class="card" id="gate-form" novalidate>
+        <h3 id="gate-title"></h3>
+        <p id="gate-text"></p>
+        <label id="gate-pass-wrap">Passphrase<input type="password" id="gate-pass" autocomplete="current-password"></label>
+        <label id="gate-pass2-wrap">Repeat passphrase<input type="password" id="gate-pass2" autocomplete="new-password"></label>
+        <p class="err" id="gate-err" role="alert"></p>
+        <div class="btns">
+          <button class="btn primary" type="submit" id="gate-ok"></button>
+          <button class="btn" type="button" id="gate-file">Open a file…</button>
+          <button class="btn" type="button" id="gate-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="panel" aria-label="Journal">
+      <div class="ph"><h2>Journal</h2><small>latest notes</small></div>
+      <div id="journal"></div>
+    </div>
+    <div class="panel" aria-label="Shared notions">
+      <div class="ph"><h2>Shared notions</h2><small>notes</small></div>
+      <div id="notions"></div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="timeline">
+    <button class="btn" type="button" id="play">❚❚ Pause</button>
+    <button class="btn" type="button" id="replay">↻ Replay</button>
+    <input type="range" id="timeline" min="0" max="0" value="0" aria-label="Timeline: number of notes shown">
+    <span id="tl-label">—</span>
+  </div>
+  <div class="btns">
+    <button class="btn" type="button" id="import">Import…</button>
+    <button class="btn" type="button" id="export-enc">Export encrypted</button>
+    <button class="btn" type="button" id="export-plain">Export (not encrypted)</button>
+  </div>
+  <input type="file" id="file" accept=".noteseed,.json,application/json" hidden>
+  <p class="credit">An independent project by <a href="https://johlem.net" target="_blank" rel="noopener noreferrer">johlem.net</a></p>
+</footer>
+</div>
+<noscript>Noteseed needs JavaScript to draw the knowledge map.</noscript>
+<script type="application/json" id="noteseed-data">{"format":"noteseed-knowledge","version":1,"title":"Noteseed demo","exportedAt":"2026-12-25T13:50:17.700Z","notes":[{"id":"ai/embeddings.md","title":"Embeddings","theme":"ai","notions":["embeddings","vectors"],"links":[],"date":"2026-11-01","url":""},{"id":"ai/local-llms.md","title":"Local LLMs","theme":"ai","notions":["tokens","memory"],"links":[],"date":"2026-12-08","url":""},{"id":"ai/prompt-injection.md","title":"Prompt injection","theme":"ai","notions":["tokens","owasp","rules"],"links":[],"date":"2026-11-29","url":""},{"id":"ai/rag.md","title":"RAG","theme":"ai","notions":["embeddings","search","tokens"],"links":["ai/embeddings.md"],"date":"2026-11-15","url":""},{"id":"ai/transformers.md","title":"Transformers","theme":"ai","notions":["attention","tokens"],"links":[],"date":"2026-10-10","url":""},{"id":"crypto/aes.md","title":"AES","theme":"crypto","notions":["encryption","symmetric"],"links":[],"date":"2026-10-17","url":""},{"id":"crypto/digital-signatures.md","title":"Digital signatures","theme":"crypto","notions":["hashing","asymmetric","certificates"],"links":["crypto/hashing.md"],"date":"2026-11-22","url":""},{"id":"crypto/hashing.md","title":"Hashing","theme":"crypto","notions":["hashing","integrity"],"links":[],"date":"2026-10-04","url":""},{"id":"crypto/pki.md","title":"PKI","theme":"crypto","notions":["certificates","tls","identity"],"links":[],"date":"2026-11-08","url":""},{"id":"crypto/rsa.md","title":"RSA","theme":"crypto","notions":["encryption","asymmetric","certificates"],"links":[],"date":"2026-10-25","url":""},{"id":"grc/dora.md","title":"DORA","theme":"grc","notions":["risk","resilience"],"links":[],"date":"2026-10-11","url":""},{"id":"grc/iam.md","title":"IAM","theme":"grc","notions":["identity","permissions","controls"],"links":[],"date":"2026-11-24","url":""},{"id":"grc/incident-management.md","title":"Incident management","theme":"grc","notions":["incidents","logs"],"links":["grc/nis2.md"],"date":"2026-12-05","url":""},{"id":"grc/iso-27001.md","title":"ISO 27001","theme":"grc","notions":["risk","controls"],"links":[],"date":"2026-11-10","url":""},{"id":"grc/nis2.md","title":"NIS2","theme":"grc","notions":["risk","incidents"],"links":["grc/dora.md"],"date":"2026-10-27","url":""},{"id":"linux/cron.md","title":"cron","theme":"linux","notions":["services","scheduling"],"links":[],"date":"2026-11-28","url":""},{"id":"linux/grep-and-awk.md","title":"grep and awk","theme":"linux","notions":["text","logs"],"links":[],"date":"2026-10-31","url":""},{"id":"linux/linux-permissions.md","title":"Linux permissions","theme":"linux","notions":["files","permissions"],"links":[],"date":"2026-10-03","url":""},{"id":"linux/processes-and-signals.md","title":"Processes and signals","theme":"linux","notions":["processes","signals"],"links":[],"date":"2026-11-14","url":""},{"id":"linux/systemd.md","title":"systemd","theme":"linux","notions":["services","logs"],"links":[],"date":"2026-10-18","url":""},{"id":"network/dns.md","title":"DNS","theme":"network","notions":["dns","udp"],"links":[],"date":"2026-11-12","url":""},{"id":"network/netcat.md","title":"netcat","theme":"network","notions":["tcp","ports","shell"],"links":["network/tcpdump.md"],"date":"2026-10-08","url":""},{"id":"network/nftables-firewall.md","title":"nftables firewall","theme":"network","notions":["ports","rules","linux"],"links":[],"date":"2026-10-29","url":""},{"id":"network/reverse-proxy.md","title":"Reverse proxy","theme":"network","notions":["http","proxy","tls"],"links":[],"date":"2026-10-22","url":""},{"id":"network/scp.md","title":"scp","theme":"network","notions":["ssh","files"],"links":["network/ssh-tunnels.md"],"date":"2026-12-06","url":""},{"id":"network/ssh-tunnels.md","title":"SSH tunnels","theme":"network","notions":["ssh","encryption","ports","proxy"],"links":[],"date":"2026-10-15","url":""},{"id":"network/tcpdump.md","title":"tcpdump","theme":"network","notions":["packets","tcp","capture"],"links":[],"date":"2026-10-01","url":""},{"id":"network/tls.md","title":"TLS","theme":"network","notions":["tls","encryption","certificates"],"links":["crypto/pki.md"],"date":"2026-11-19","url":""},{"id":"network/tmux.md","title":"tmux","theme":"network","notions":["terminal","ssh"],"links":[],"date":"2026-11-26","url":""},{"id":"network/waf.md","title":"WAF","theme":"network","notions":["http","rules","owasp"],"links":[],"date":"2026-11-05","url":""},{"id":"reverse/debugging-with-gdb.md","title":"Debugging with gdb","theme":"reverse","notions":["registers","processes"],"links":[],"date":"2026-11-21","url":""},{"id":"reverse/elf-format.md","title":"ELF format","theme":"reverse","notions":["binaries","memory"],"links":["reverse/x86-assembly.md"],"date":"2026-10-24","url":""},{"id":"reverse/ghidra.md","title":"Ghidra","theme":"reverse","notions":["binaries","decompilation"],"links":[],"date":"2026-11-07","url":""},{"id":"reverse/obfuscation.md","title":"Obfuscation","theme":"reverse","notions":["binaries","encryption"],"links":[],"date":"2026-12-03","url":""},{"id":"reverse/x86-assembly.md","title":"x86 assembly","theme":"reverse","notions":["registers","memory"],"links":[],"date":"2026-10-13","url":""},{"id":"windows/active-directory.md","title":"Active Directory","theme":"windows","notions":["ad","kerberos","identity"],"links":[],"date":"2026-10-06","url":""},{"id":"windows/exchange.md","title":"Exchange","theme":"windows","notions":["email","ad"],"links":[],"date":"2026-11-17","url":""},{"id":"windows/kerberos.md","title":"Kerberos","theme":"windows","notions":["kerberos","encryption","tickets"],"links":["windows/active-directory.md"],"date":"2026-10-20","url":""},{"id":"windows/powershell.md","title":"PowerShell","theme":"windows","notions":["scripting","ad"],"links":[],"date":"2026-11-03","url":""},{"id":"windows/windows-event-logs.md","title":"Windows event logs","theme":"windows","notions":["logs","events"],"links":[],"date":"2026-12-01","url":""}]}</script>
+<script id="noteseed-app">
+'use strict';
+// Shared by the CLI (Node) and the viewer page (browser): no imports, no Node APIs.
+// The viewer receives this file's source at build time, so there is one implementation.
+
+const FORMAT = 'noteseed-knowledge';
+const LIMITS = { notes: 20000, title: 200, notions: 64, notion: 80, links: 256, text: 2000 };
+
+const PALETTE = [
+  '#b69cff', '#6ea8fe', '#5eead4', '#f9a8d4', '#fdba74', '#86efac',
+  '#fde047', '#fca5a5', '#67e8f9', '#c4b5fd', '#fcd34d', '#a5b4fc',
+];
+
+// A notion shared by a huge share of notes ("todo", "draft") would link everything to everything.
+const MAX_NOTES_PER_NOTION = 60;
+
+const isStr = (v) => typeof v === 'string';
+const cleanStr = (v, max) => (isStr(v) ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
+const cleanList = (v, maxItems, maxLen) => (Array.isArray(v) ? v : [])
+  .filter(isStr).map((s) => cleanStr(s, maxLen).toLowerCase()).filter(Boolean).slice(0, maxItems);
+const safeUrl = (u) => (isStr(u) && /^(https?:\/\/|\/|\.\/|\.\.\/)[^\s<>"']*$/.test(u) ? u.slice(0, LIMITS.text) : '');
+
+// Imported files are untrusted: keep only known fields, with known types and bounded sizes.
+function validateBundle(input) {
+  if (!input || typeof input !== 'object' || input.format !== FORMAT) {
+    throw new Error('Not a Noteseed knowledge file');
+  }
+  if (input.version !== 1) throw new Error(`Unsupported Noteseed file version: ${input.version}`);
+  if (!Array.isArray(input.notes)) throw new Error('Knowledge file has no notes list');
+  if (input.notes.length > LIMITS.notes) throw new Error(`Too many notes (max ${LIMITS.notes})`);
+
+  const seen = new Set();
+  const notes = [];
+  for (const n of input.notes) {
+    if (!n || typeof n !== 'object') continue;
+    const id = cleanStr(n.id, LIMITS.text);
+    const title = cleanStr(n.title, LIMITS.title);
+    if (!id || !title || seen.has(id)) continue;
+    seen.add(id);
+    const d = isStr(n.date) && !Number.isNaN(Date.parse(n.date)) ? new Date(n.date).toISOString().slice(0, 10) : '1970-01-01';
+    notes.push({
+      id,
+      title,
+      theme: cleanStr(n.theme, LIMITS.notion).toLowerCase() || 'notes',
+      notions: [...new Set(cleanList(n.notions, LIMITS.notions, LIMITS.notion))],
+      links: cleanList(n.links, LIMITS.links, LIMITS.text),
+      date: d,
+      url: safeUrl(n.url),
+    });
+  }
+  return {
+    format: FORMAT,
+    version: 1,
+    title: cleanStr(input.title, LIMITS.title) || 'Noteseed',
+    exportedAt: isStr(input.exportedAt) ? cleanStr(input.exportedAt, 40) : '',
+    notes,
+  };
+}
+
+// Later files win when two notes share an id.
+function mergeBundles(bundles, title) {
+  const byId = new Map();
+  for (const b of bundles) for (const n of validateBundle(b).notes) byId.set(n.id, n);
+  return validateBundle({
+    format: FORMAT, version: 1, title: title || 'Noteseed', exportedAt: new Date().toISOString(),
+    notes: [...byId.values()],
+  });
+}
+
+// "ai" → "AI", "grc" → "GRC", "reverse_engineering" → "Reverse engineering"
+const prettyTheme = (id) => (id.length <= 3 ? id.toUpperCase() : id.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase()));
+
+// Notes sorted by date (so the brain grows in order); edges between notes
+// that share a notion (weight 1 per notion) or link to each other (weight 2).
+function buildGraph(bundleInput) {
+  const bundle = validateBundle(bundleInput);
+  const notes = [...bundle.notes].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+
+  const themeIds = [...new Set(notes.map((n) => n.theme))].sort();
+  const themes = themeIds.map((id, i) => ({ id, name: prettyTheme(id), color: PALETTE[i % PALETTE.length] }));
+
+  const edges = new Map();
+  const addEdge = (i, j, w) => {
+    if (i === j) return;
+    const key = i < j ? `${i},${j}` : `${j},${i}`;
+    edges.set(key, (edges.get(key) || 0) + w);
+  };
+
+  const byNotion = new Map();
+  notes.forEach((n, i) => n.notions.forEach((t) => {
+    if (!byNotion.has(t)) byNotion.set(t, []);
+    byNotion.get(t).push(i);
+  }));
+  for (const members of byNotion.values()) {
+    if (members.length > MAX_NOTES_PER_NOTION) continue;
+    for (let a = 0; a < members.length; a++) {
+      for (let b = a + 1; b < members.length; b++) addEdge(members[a], members[b], 1);
+    }
+  }
+
+  const index = new Map(notes.map((n, i) => [n.id, i]));
+  notes.forEach((n, i) => n.links.forEach((l) => {
+    const j = index.get(l);
+    if (j !== undefined) addEdge(i, j, 2);
+  }));
+
+  return {
+    title: bundle.title,
+    themes,
+    notes,
+    edges: [...edges].map(([k, w]) => [...k.split(',').map(Number), w]),
+  };
+}
+
+
+// Shared by the CLI (Node 18+) and the viewer page: WebCrypto only, no imports.
+//
+// Encrypted file = JSON envelope:
+//   AES-256-GCM, key from the passphrase with PBKDF2-SHA-256 (600 000 iterations),
+//   random 16-byte salt and 12-byte IV per file. The envelope header is bound to the
+//   ciphertext as additional authenticated data, so it cannot be altered unnoticed.
+
+const ENC_FORMAT = 'noteseed-encrypted';
+const KDF_ITERATIONS = 600000;
+const MIN_ITERATIONS = 100000;
+const MAX_ITERATIONS = 5000000;
+
+const subtle = () => {
+  const c = globalThis.crypto;
+  if (!c || !c.subtle) throw new Error('WebCrypto is not available (needs Node 18+ or a modern browser over https/file)');
+  return c.subtle;
+};
+
+const toB64 = (bytes) => {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+const headerAad = (env) => new TextEncoder().encode(
+  JSON.stringify([env.format, env.version, env.kdf.name, env.kdf.hash, env.kdf.iterations, env.kdf.salt, env.cipher.name, env.cipher.iv]),
+);
+
+async function deriveKey(passphrase, salt, iterations) {
+  if (!passphrase) throw new Error('A passphrase is required');
+  const base = await subtle().importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+  return subtle().deriveKey(
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+}
+
+function isEncrypted(obj) {
+  return !!obj && typeof obj === 'object' && obj.format === ENC_FORMAT;
+}
+
+async function encryptJson(data, passphrase) {
+  const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+  const env = {
+    format: ENC_FORMAT,
+    version: 1,
+    kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: KDF_ITERATIONS, salt: toB64(salt) },
+    cipher: { name: 'AES-GCM', iv: toB64(iv) },
+  };
+  const key = await deriveKey(passphrase, salt, KDF_ITERATIONS);
+  const ct = await subtle().encrypt(
+    { name: 'AES-GCM', iv, additionalData: headerAad(env) },
+    key,
+    new TextEncoder().encode(JSON.stringify(data)),
+  );
+  return { ...env, data: toB64(new Uint8Array(ct)) };
+}
+
+async function decryptJson(env, passphrase) {
+  if (!isEncrypted(env) || env.version !== 1) throw new Error('Not a Noteseed encrypted file');
+  const { kdf, cipher } = env;
+  if (!kdf || kdf.name !== 'PBKDF2' || kdf.hash !== 'SHA-256' || !cipher || cipher.name !== 'AES-GCM') {
+    throw new Error('Unsupported encryption settings');
+  }
+  if (!Number.isInteger(kdf.iterations) || kdf.iterations < MIN_ITERATIONS || kdf.iterations > MAX_ITERATIONS) {
+    throw new Error('Refusing key-derivation settings outside safe bounds');
+  }
+  let salt, iv, ct;
+  try {
+    salt = fromB64(kdf.salt); iv = fromB64(cipher.iv); ct = fromB64(env.data);
+  } catch {
+    throw new Error('Damaged encrypted file');
+  }
+  if (salt.length < 16 || iv.length !== 12) throw new Error('Damaged encrypted file');
+  const key = await deriveKey(passphrase, salt, kdf.iterations);
+  let plain;
+  try {
+    plain = await subtle().decrypt({ name: 'AES-GCM', iv, additionalData: headerAad(env) }, key, ct);
+  } catch {
+    throw new Error('Wrong passphrase, or the file was modified');
+  }
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+
+  // ---------- brain geometry (independent of the data) ----------
+  function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function brainR(x, y, z) {
+    let r = 1;
+    r *= 1 - 0.14 * Math.exp(-(z * z) / 0.004) * (y > -0.2 ? 1 : 0.2);
+    r *= 1 + 0.05 * Math.sin(9 * x + 1.3) * Math.sin(8 * y + 0.4) * Math.sin(10 * z + 2) + 0.025 * Math.sin(19 * x + 7 * y);
+    if (y < -0.35) r *= 0.93;
+    return r;
+  }
+  const surf = (x, y, z, f) => { const r = brainR(x, y, z) * f; return [x * 1.3 * r, y * 0.92 * r, z * r]; };
+  const unit = (rand) => { const u = 2 * rand() - 1, th = 2 * Math.PI * rand(), s = Math.sqrt(1 - u * u); return [s * Math.cos(th), u, s * Math.sin(th)]; };
+
+  const geoRand = rng(7);
+  const parts = [];
+  for (let i = 0; i < 2400; i++) { const d = unit(geoRand); parts.push(surf(d[0], d[1], d[2], i % 10 === 0 ? 0.3 + geoRand() * 0.6 : 0.93 + geoRand() * 0.07)); }
+  const meshPts = parts.filter((_, i) => i % 10 !== 0).slice(0, 280);
+  const mesh = [];
+  meshPts.forEach((p) => {
+    const near = meshPts.map((q, j) => [j, (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2]).sort((a, b) => a[1] - b[1]);
+    mesh.push([p, meshPts[near[1][0]]], [p, meshPts[near[2][0]]]);
+  });
+
+  // ---------- state ----------
+  let bundle = null, G = null, nodes = [], neighbors = [], themeById = new Map();
+  let pending = null, gateMode = null;
+  const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, hover: -1, lastPanel: -1 };
+
+  function layout() {
+    const k = G.themes.length;
+    const dirs = new Map(G.themes.map((t, i) => {
+      const y = 1 - ((i + 0.5) / k) * 1.6, r = Math.sqrt(1 - y * y), phi = i * 2.399963;
+      return [t.id, [Math.cos(phi) * r, y, Math.sin(phi) * r]];
+    }));
+    const rand = rng(42);
+    nodes = G.notes.map((n) => {
+      const d = dirs.get(n.theme);
+      const v = [d[0] + (rand() - 0.5) * 1.1, d[1] + (rand() - 0.5) * 1.1, d[2] + (rand() - 0.5) * 1.1];
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return surf(v[0] / l, v[1] / l, v[2] / l, 1.03);
+    });
+    neighbors = G.notes.map(() => new Set());
+    G.edges.forEach(([i, j]) => { neighbors[i].add(j); neighbors[j].add(i); });
+    themeById = new Map(G.themes.map((t) => [t.id, t]));
+  }
+
+  // ---------- loading ----------
+  function load(raw) {
+    bundle = validateBundle(raw);
+    G = buildGraph(bundle);
+    layout();
+    $('kb-title').textContent = G.title;
+    document.title = `${G.title} · Noteseed`;
+    $('st-themes').textContent = G.themes.length;
+    $('timeline').max = G.notes.length;
+    buildThemeButtons();
+    S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
+    S.shown = reduceMotion ? G.notes.length : 0;
+    S.lastPanel = -1;
+    setPlayLabel();
+    hideGate();
+  }
+
+  async function openText(text) {
+    let obj;
+    try { obj = JSON.parse(text); } catch { throw new Error('This file is not valid JSON'); }
+    if (isEncrypted(obj)) { pending = obj; showGate('unlock'); return; }
+    load(obj);
+  }
+
+  async function openFile(file) {
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) return showError('File too large (max 50 MB)');
+    try { await openText(await file.text()); } catch (e) { showError(e.message); }
+  }
+
+  // ---------- gate: import / unlock / encrypt-export ----------
+  const GATE = {
+    import: { title: 'Open your knowledge', text: 'Choose or drop a Noteseed knowledge file (.noteseed or .json). It is read in this page only — nothing is uploaded.', ok: 'Open a file…', pass: false, pass2: false, file: false, cancel: () => !!G },
+    unlock: { title: 'This knowledge is encrypted', text: 'Enter the passphrase. Decryption happens in this page, on this device.', ok: 'Unlock', pass: true, pass2: false, file: true, cancel: () => !!G },
+    export: { title: 'Export encrypted', text: 'Choose a passphrase (12+ characters). Without it the file cannot be opened — there is no recovery.', ok: 'Encrypt and download', pass: true, pass2: true, file: false, cancel: () => true },
+  };
+  function showGate(mode, err = '') {
+    gateMode = mode;
+    const g = GATE[mode];
+    $('gate-title').textContent = g.title;
+    $('gate-text').textContent = g.text;
+    $('gate-ok').textContent = g.ok;
+    $('gate-pass-wrap').hidden = !g.pass;
+    $('gate-pass2-wrap').hidden = !g.pass2;
+    $('gate-file').hidden = !g.file;
+    $('gate-cancel').hidden = !g.cancel();
+    $('gate-pass').value = ''; $('gate-pass2').value = '';
+    $('gate-pass').autocomplete = mode === 'export' ? 'new-password' : 'current-password';
+    $('gate-err').textContent = err;
+    $('gate').hidden = false;
+    (g.pass ? $('gate-pass') : $('gate-ok')).focus();
+  }
+  function hideGate() { $('gate').hidden = true; gateMode = null; $('gate-pass').value = ''; $('gate-pass2').value = ''; }
+  function showError(msg) { if (!gateMode) showGate(G ? 'unlock' : 'import'); $('gate-err').textContent = msg; }
+
+  $('gate-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = $('gate-ok');
+    if (gateMode === 'import') return $('file').click();
+    const pass = $('gate-pass').value;
+    ok.disabled = true;
+    try {
+      if (gateMode === 'unlock') {
+        load(await decryptJson(pending, pass));
+        pending = null;
+      } else if (gateMode === 'export') {
+        if (pass.length < 12) throw new Error('Use at least 12 characters');
+        if (pass !== $('gate-pass2').value) throw new Error('Passphrases do not match');
+        const env = await encryptJson(bundle, pass);
+        download(JSON.stringify(env), `${slug(G.title)}.noteseed`);
+        hideGate();
+      }
+    } catch (err) {
+      $('gate-err').textContent = err.message;
+    } finally {
+      ok.disabled = false;
+    }
+  });
+  $('gate-file').addEventListener('click', () => $('file').click());
+  $('gate-cancel').addEventListener('click', () => { pending = null; hideGate(); });
+  $('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
+  $('import').addEventListener('click', () => $('file').click());
+  $('export-plain').addEventListener('click', () => { if (bundle) download(JSON.stringify(bundle, null, 2), `${slug(G.title)}.json`); });
+  $('export-enc').addEventListener('click', () => { if (bundle) showGate('export'); });
+  window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
+  window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+  window.addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gateMode && GATE[gateMode].cancel()) hideGate(); });
+
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'knowledge';
+  function download(text, name) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = make('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---------- panels ----------
+  let themeButtons = [];
+  function buildThemeButtons() {
+    const box = $('themes'); box.replaceChildren();
+    const maxCount = Math.max(1, ...G.themes.map((t) => G.notes.filter((n) => n.theme === t.id).length));
+    themeButtons = G.themes.map((t) => {
+      const b = make('button', 'theme'); b.type = 'button';
+      const row = make('span', 'row');
+      const name = make('span'); const sw = make('span', 'sw'); sw.style.background = t.color;
+      name.append(sw, document.createTextNode(t.name));
+      const count = make('span', 'count', '0');
+      row.append(name, count);
+      const bar = make('span', 'bar'); const fill = make('i'); fill.style.background = t.color; fill.style.width = '0%'; bar.append(fill);
+      b.append(row, bar);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { S.focus = S.focus === t.id ? null : t.id; S.lastPanel = -1; });
+      box.append(b);
+      return { t, b, count, fill, maxCount };
+    });
+  }
+
+  function updatePanels() {
+    if (!G || S.lastPanel === S.shown + (S.focus ? '|' + S.focus : '')) return;
+    S.lastPanel = S.shown + (S.focus ? '|' + S.focus : '');
+    const vis = G.notes.slice(0, S.shown);
+    const links = G.edges.filter((e) => e[1] < S.shown).length;
+    $('st-notes').textContent = S.shown; $('st-links').textContent = links;
+    $('ov-nodes').textContent = `nodes ${S.shown}`; $('ov-links').textContent = `links ${links}`;
+    $('ov-focus').textContent = `focus · ${S.focus ? themeById.get(S.focus).name : 'all'}`;
+    $('st-date').textContent = vis.length ? vis[vis.length - 1].date : '—';
+    $('timeline').value = S.shown;
+    $('tl-label').textContent = vis.length ? `${vis[0].date} → ${vis[vis.length - 1].date}` : '—';
+    themeButtons.forEach(({ t, b, count, fill, maxCount }) => {
+      const c = vis.filter((n) => n.theme === t.id).length;
+      count.textContent = c; fill.style.width = `${Math.round((c / maxCount) * 100)}%`;
+      b.classList.toggle('on', S.focus === t.id); b.setAttribute('aria-pressed', String(S.focus === t.id));
+      b.style.borderColor = S.focus === t.id ? t.color : '';
+    });
+    const j = $('journal'); j.replaceChildren();
+    vis.slice(-6).reverse().forEach((n) => {
+      const row = make('div', 'entry');
+      const dot = make('i', 'dot'); dot.style.background = themeById.get(n.theme).color;
+      const body = make('div'); body.append(make('div', null, n.title), make('small', null, n.notions.join(' · ')));
+      row.append(make('time', null, n.date), dot, body);
+      j.append(row);
+    });
+    const cnt = new Map(); vis.forEach((n) => n.notions.forEach((t) => cnt.set(t, (cnt.get(t) || 0) + 1)));
+    const top = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+    const nb = $('notions'); nb.replaceChildren();
+    top.forEach(([name, c]) => {
+      const item = make('div');
+      const row = make('div', 'row'); row.append(make('span', null, name), make('span', 'count', String(c)));
+      const bar = make('span', 'bar'); const fill = make('i'); fill.style.width = `${Math.round((c / top[0][1]) * 100)}%`; bar.append(fill);
+      item.append(row, bar); nb.append(item);
+    });
+  }
+
+  // ---------- controls ----------
+  const setPlayLabel = () => { $('play').textContent = S.playing ? '❚❚ Pause' : '▶ Play'; };
+  $('play').addEventListener('click', () => { S.playing = !S.playing; setPlayLabel(); });
+  $('replay').addEventListener('click', () => { if (!G) return; S.shown = 0; S.born = []; S.lastAdd = 0; S.playing = true; setPlayLabel(); });
+  $('timeline').addEventListener('input', (e) => { S.shown = Number(e.target.value); S.born = []; S.playing = false; setPlayLabel(); });
+
+  const canvas = $('brain');
+  canvas.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); S.mx = e.clientX - r.left; S.my = e.clientY - r.top; });
+  canvas.addEventListener('mouseleave', () => { S.mx = null; S.hover = -1; });
+  canvas.addEventListener('click', () => {
+    const n = G && S.hover >= 0 ? G.notes[S.hover] : null;
+    if (n && n.url && /^(https?:\/\/|\/|\.\/|\.\.\/)/.test(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
+  });
+
+  // ---------- drawing ----------
+  const g = canvas.getContext('2d');
+  const MONO = '"JetBrains Mono", ui-monospace, monospace';
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const t = ts / 1000, N = G ? G.notes.length : 0;
+    if (!reduceMotion) S.ang += 0.0022;
+
+    if (G && S.playing) {
+      const step = Math.max(40, Math.min(220, 6000 / N));
+      if (S.shown < N) {
+        if (ts - S.lastAdd > step) { S.born[S.shown] = t; S.shown++; S.lastAdd = ts; }
+      } else if (ts - S.lastAdd > 2400) { S.born[Math.floor(Math.random() * N)] = t; S.lastAdd = ts; }
+    }
+    updatePanels();
+
+    const ca = Math.cos(S.ang), sa = Math.sin(S.ang), ct = Math.cos(0.3), st = Math.sin(0.3);
+    const R = Math.min(W * 0.3, H * 0.33), cx = W / 2, cy = H * 0.42, by = H * 0.86;
+    const P = (p) => { const x1 = p[0] * ca - p[2] * sa, z1 = p[0] * sa + p[2] * ca, y1 = p[1] * ct - z1 * st, z2 = p[1] * st + z1 * ct, k = 3.4 / (3.4 + z2); return [cx + x1 * R * k, cy - y1 * R * k, z2, k]; };
+    const depth = (z) => Math.max(0.15, Math.min(1, 0.6 - z * 0.4));
+
+    // hologram base
+    const cone = g.createLinearGradient(0, by, 0, cy + R * 0.5);
+    cone.addColorStop(0, 'rgba(170,130,255,0.22)'); cone.addColorStop(1, 'rgba(170,130,255,0)');
+    g.fillStyle = cone; g.beginPath(); g.moveTo(cx - R * 0.6, by); g.lineTo(cx - R * 0.1, cy + R * 0.55); g.lineTo(cx + R * 0.1, cy + R * 0.55); g.lineTo(cx + R * 0.6, by); g.closePath(); g.fill();
+    [0.45, 0.75, 1.05, 1.4].forEach((s, i) => {
+      g.beginPath(); g.ellipse(cx, by, R * s, R * s * 0.15, 0, 0, Math.PI * 2);
+      g.strokeStyle = `rgba(182,156,255,${0.55 - i * 0.11})`; g.lineWidth = i === 1 ? 2 : 1;
+      g.setLineDash(i === 3 ? [40, 26] : []); g.lineDashOffset = -t * 18; g.stroke();
+    });
+    g.setLineDash([]);
+    g.fillStyle = '#cbb8ff';
+    for (let i = 0; i < 70; i++) {
+      const p = (t * 0.22 + i / 70) % 1, h = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+      g.globalAlpha = 0.55 * (1 - p); g.fillRect(cx + h * R * 0.5 * (1 - p * 0.8), by - p * (by - cy - R * 0.45), 1.4, 1.4);
+    }
+
+    // brain mesh + particles
+    g.strokeStyle = '#a98cff'; g.lineWidth = 0.6;
+    for (const [a, b] of mesh) { const A = P(a), B = P(b); g.globalAlpha = 0.12 * depth(A[2]); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); }
+    g.fillStyle = '#c4b2ff';
+    for (const p of parts) { const q = P(p); g.globalAlpha = 0.55 * depth(q[2]); g.fillRect(q[0], q[1], 1.3 * q[3], 1.3 * q[3]); }
+
+    if (!G) { g.globalAlpha = 1; return; }
+
+    const pr = []; for (let i = 0; i < S.shown; i++) pr.push(P(nodes[i]));
+    let hov = -1, best = 18 * 18;
+    if (S.mx != null) pr.forEach((q, i) => { const d = (q[0] - S.mx) ** 2 + (q[1] - S.my) ** 2; if (d < best) { best = d; hov = i; } });
+    S.hover = hov;
+    canvas.style.cursor = hov >= 0 && G.notes[hov].url ? 'pointer' : 'crosshair';
+    const focus = S.focus;
+
+    // links
+    g.lineWidth = 1.1;
+    for (const [i, j, w] of G.edges) {
+      if (j >= S.shown) continue;
+      const A = pr[i], B = pr[j], ti = G.notes[i].theme, tj = G.notes[j].theme;
+      let al = Math.min(0.32, 0.14 + 0.05 * w);
+      if (hov >= 0) al = (i === hov || j === hov) ? 0.85 : 0.04;
+      else if (focus) al = (ti === focus || tj === focus) ? 0.6 : 0.04;
+      const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+      g.globalAlpha = al * Math.min(1, (t - (S.born[j] ?? -9)) * 1.5);
+      g.strokeStyle = themeById.get(ti).color;
+      g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx + (mx - cx) * 0.35, my + (my - cy) * 0.35, B[0], B[1]); g.stroke();
+    }
+
+    // nodes
+    const base = N > 300 ? 1.6 : 2.6;
+    g.font = `11px ${MONO}`;
+    for (let i = 0; i < pr.length; i++) {
+      const q = pr[i], n = G.notes[i], col = themeById.get(n.theme).color, age = t - (S.born[i] ?? -9);
+      const dim = (focus && n.theme !== focus) || (hov >= 0 && i !== hov && !neighbors[hov].has(i));
+      if (age < 0.9) { g.globalAlpha = 0.7 * (1 - age / 0.9); g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, by); g.lineTo(q[0], q[1]); g.stroke(); }
+      if (age < 1.6) { g.globalAlpha = 1 - age / 1.6; g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.arc(q[0], q[1], 4 + age * 22, 0, Math.PI * 2); g.stroke(); }
+      g.globalAlpha = dim ? 0.2 : depth(q[2]) * 0.5 + 0.5; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = dim ? 0 : 14;
+      g.beginPath(); g.arc(q[0], q[1], (base + 2.2 * q[3]) * (i === hov ? 1.6 : 1), 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+      const label = i === hov || (focus && n.theme === focus && N <= 300) || (age < 2.6 && N <= 300);
+      if (!dim && label) { g.globalAlpha = 1; g.fillStyle = '#ece8ff'; g.fillText(n.title.slice(0, 40), q[0] + 9, q[1] - 7); }
+    }
+
+    // tooltip
+    if (hov >= 0) {
+      const n = G.notes[hov], q = pr[hov], th = themeById.get(n.theme);
+      const tx = Math.min(q[0] + 14, W - 250), ty = Math.max(Math.min(q[1] + 12, H - 80), 10);
+      g.globalAlpha = 0.94; g.fillStyle = '#120e20'; g.strokeStyle = th.color; g.lineWidth = 1;
+      g.beginPath(); g.rect(tx, ty, 236, n.url ? 76 : 62); g.fill(); g.stroke(); g.globalAlpha = 1;
+      g.font = `700 12px ${MONO}`; g.fillStyle = '#ece8ff'; g.fillText(n.title.slice(0, 30), tx + 10, ty + 20);
+      g.font = `11px ${MONO}`; g.fillStyle = th.color; g.fillText(`${th.name} · ${n.date}`, tx + 10, ty + 36);
+      g.fillStyle = '#a49dc4'; g.fillText(n.notions.join(' · ').slice(0, 34), tx + 10, ty + 52);
+      if (n.url) { g.fillStyle = '#b69cff'; g.fillText('click to open ↗', tx + 10, ty + 68); }
+    }
+
+    // HUD bars
+    g.globalAlpha = 0.8; g.fillStyle = '#9b7dff';
+    for (let i = 0; i < 16; i++) { const h = 8 + 26 * Math.abs(Math.sin(t * 1.3 + i * 0.7) * Math.cos(i * 1.7)); g.fillRect(W - 24 - (16 - i) * 7, H - 36 - h, 4, h); }
+    g.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- boot ----------
+  let embedded = null;
+  try { embedded = JSON.parse($('noteseed-data').textContent); } catch { embedded = null; }
+  try {
+    if (!embedded) showGate('import');
+    else if (isEncrypted(embedded)) { pending = embedded; showGate('unlock'); }
+    else load(embedded);
+  } catch (e) {
+    showGate('import', e.message);
+  }
+})();
+</script>
+</body>
+</html>
