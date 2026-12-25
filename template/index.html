@@ -103,6 +103,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--dim);
 .timeline{display:flex;align-items:center;gap:10px;flex:1 1 320px}
 input[type=range]{flex:1;accent-color:var(--accent);min-height:44px}
 #tl-label{min-width:120px}
+#themes,#journal{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(182,156,255,.35) transparent}
+#themes{max-height:340px}
+#journal .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#journal .entry>div{min-width:0}
+#journal small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1140px){.left,.right{height:clamp(440px,68vh,760px)}#themes{max-height:none}.right .panel{min-height:0}.right .panel:first-child{flex:1 1 0}.right .panel:last-child{flex:0 0 auto}}
 @media (max-width:640px){footer .btns,footer .timeline{flex:1 1 100%;min-width:0;flex-wrap:wrap}input[type=range]{min-width:0}.left,.right{max-width:none;flex-basis:100%}}
 .credit{margin:0;width:100%;text-align:center;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
 .credit a{color:var(--accent)}.credit a:hover{color:#d9ccff}
@@ -587,7 +593,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     vis.slice(-6).reverse().forEach((n) => {
       const row = make('div', 'entry');
       const dot = make('i', 'dot'); dot.style.background = themeById.get(n.theme).color;
-      const body = make('div'); body.append(make('div', null, n.title), make('small', null, n.notions.join(' · ')));
+      const body = make('div'); const name = make('div', 't', n.title); name.title = n.title; body.append(name, make('small', null, n.notions.join(' · ')));
       row.append(make('time', null, n.date), dot, body);
       j.append(row);
     });
@@ -693,6 +699,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     // nodes
     const base = N > 300 ? 1.6 : 2.6;
     g.font = `11px ${MONO}`;
+    const labels = [];
     for (let i = 0; i < pr.length; i++) {
       const q = pr[i], n = G.notes[i], col = themeById.get(n.theme).color, age = t - (S.born[i] ?? -9);
       const dim = (focus && n.theme !== focus) || (hov >= 0 && i !== hov && !neighbors[hov].has(i));
@@ -701,7 +708,19 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       g.globalAlpha = dim ? 0.2 : depth(q[2]) * 0.5 + 0.5; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = dim ? 0 : 14;
       g.beginPath(); g.arc(q[0], q[1], (base + 2.2 * q[3]) * (i === hov ? 1.6 : 1), 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
       const label = i === hov || (focus && n.theme === focus && N <= 300) || (age < 2.6 && N <= 300);
-      if (!dim && label) { g.globalAlpha = 1; g.fillStyle = '#ece8ff'; g.fillText(n.title.slice(0, 40), q[0] + 9, q[1] - 7); }
+      if (!dim && label) labels.push([i === hov ? 99 : 3 - age + depth(q[2]), i]);
+    }
+
+    // labels: most important first, skipped when they would cover one already drawn
+    const placed = [];
+    g.globalAlpha = 1; g.fillStyle = '#ece8ff';
+    labels.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    for (const [, i] of labels) {
+      if (placed.length >= 24) break;
+      const title = G.notes[i].title, text = title.length > 32 ? `${title.slice(0, 31).trimEnd()}…` : title;
+      const q = pr[i], w = g.measureText(text).width, x = q[0] + 9 + w > W - 6 ? q[0] - 9 - w : q[0] + 9, y = q[1] - 7;
+      if (placed.some((p) => x < p[0] + p[2] + 8 && p[0] < x + w + 8 && Math.abs(y - p[1]) < 15)) continue;
+      placed.push([x, y, w]); g.fillText(text, x, y);
     }
 
     // tooltip

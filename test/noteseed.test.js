@@ -122,3 +122,11 @@ test('text: stored only on request', () => {
   assert.ok(scanFolder(dir, { useGit: false }).notes.every((n) => !('body' in n)));
   assert.ok(scanFolder(dir, { useGit: false, withText: true }).notes.every((n) => n.body));
 });
+
+test('scan: `created` is used when there is no `date`', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noteseed-'));
+  fs.writeFileSync(path.join(dir, 'a.md'), '---\ncreated: 2026-03-04\n---\n');
+  fs.writeFileSync(path.join(dir, 'b.md'), '---\ncreated: 2026-03-04\ndate: 2026-05-06\n---\n');
+  assert.deepEqual(scanFolder(dir, { useGit: false }).notes.map((n) => n.date), ['2026-03-04', '2026-05-06']);
+  fs.rmSync(dir, { recursive: true });
+});

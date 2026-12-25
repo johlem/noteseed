@@ -38,7 +38,7 @@ Options:
 Passphrase: from NOTESEED_PASSPHRASE, --passphrase-file, or typed at the prompt.
 It is never accepted as a command-line argument (it would leak into shell history).
 
-Note frontmatter (all optional): title, theme, notions (or tags), date, url
+Note frontmatter (all optional): title, theme, notions (or tags), date (or created), url
 Notes sharing a notion, or linked with [[wiki-links]], are connected.
 `;
 

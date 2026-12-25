@@ -59,7 +59,7 @@ export function scanFolder(root, { useGit = true, title, baseUrl = '', ext = '.h
     const stem = path.basename(file, path.extname(file));
     const heading = body.match(/^#\s+(.+)$/m);
     const firstDir = rel.includes('/') ? rel.split('/')[0] : null;
-    const date = validDate(data.date) || validDate(gitDates.get(file)) || fs.statSync(file).mtime;
+    const date = validDate(data.date) || validDate(data.created) || validDate(gitDates.get(file)) || fs.statSync(file).mtime;
     const links = wikiTargets(body);
     return {
       id: rel,

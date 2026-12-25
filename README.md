@@ -33,7 +33,7 @@ Every `.md` file is a node. Frontmatter is optional:
 title: SSH tunnels
 theme: network                 # default: first folder name
 notions: [ssh, encryption, ports]   # or: tags
-date: 2026-10-12               # default: first git commit of the file, then file date
+date: 2026-10-12               # or: created; default: first git commit of the file, then file date
 url: https://example.org/ssh   # optional: where to read the note
 ---
 
