@@ -7,6 +7,7 @@ import path from 'node:path';
 import { validateBundle, buildGraph, mergeBundles, saveNote, deleteNote, noteToMarkdown, FORMAT } from '../src/graph.js';
 import { encryptJson, decryptJson, isEncrypted } from '../src/crypto.js';
 import { safeJson, renderViewer } from '../src/render.js';
+import { parseMarkdown } from '../src/markdown.js';
 import { scanFolder } from '../src/scan.js';
 
 const bundle = (notes) => ({ format: FORMAT, version: 1, title: 'T', notes });
@@ -129,4 +130,28 @@ test('scan: `created` is used when there is no `date`', () => {
   fs.writeFileSync(path.join(dir, 'b.md'), '---\ncreated: 2026-03-04\ndate: 2026-05-06\n---\n');
   assert.deepEqual(scanFolder(dir, { useGit: false }).notes.map((n) => n.date), ['2026-03-04', '2026-05-06']);
   fs.rmSync(dir, { recursive: true });
+});
+
+test('markdown view: structure, wiki-links, and no HTML', () => {
+  const md = ['# T', '', 'A **b *c*** `<i>` <span class="k1" onclick="x()">d</span> ==e== [[Some Note|label]] [l](https://a.b/c_d_e)', '',
+    '- one', '  - two', '1. three', '', '| a | b\\|c |', '|---|---|', '| 1 | 2 |', '', '```js', '**raw** <b>', '```', '', '> [!warning] Careful', '> text', '', '<script>alert(1)</script>'].join('\n');
+  const b = parseMarkdown(md);
+  assert.deepEqual(b.map((x) => x.t), ['h', 'p', 'list', 'table', 'pre', 'quote', 'p']);
+  const flat = JSON.stringify(b);
+  assert.ok(!flat.includes('span') && !flat.includes('onclick') && !flat.includes('<script'));
+  assert.ok(b[1].c.some((x) => x.t === 'code' && x.v === '<i>'));
+  assert.ok(b[1].c.some((x) => x.t === 'wiki' && x.target === 'some note' && x.v === 'label'));
+  assert.ok(b[1].c.some((x) => x.t === 'link' && x.href === 'https://a.b/c_d_e'));
+  assert.deepEqual(b[2].items.map((x) => [x.depth, x.mark]), [[0, '•'], [1, '•'], [0, '1.']]);
+  assert.equal(b[3].head[1][0].v, 'b|c');
+  assert.equal(b[4].v, '**raw** <b>');
+  assert.equal(b[5].title[0].v, 'Careful');
+});
+
+test('markdown view: hostile text stays fast', () => {
+  for (const s of ['*', '**a', '[', '[[', '==x', '<a ', '`', '> ', '_a ', '- ', '|', '![', '# ', '<!--']) {
+    const t = Date.now();
+    parseMarkdown(s.repeat(Math.floor(200000 / s.length)));
+    assert.ok(Date.now() - t < 3000, `${JSON.stringify(s)} took ${Date.now() - t} ms`);
+  }
 });

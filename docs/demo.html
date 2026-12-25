@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YrmrnDbnqixyUU1uLnPlmXYOjnM2PZwk+pZEwTds00s='; style-src 'sha256-TedqiO1ihEtIyPaqud829Jn37JQs1JymuqV+ME4MkRM='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MNQKL4jUMJcd0g/Gef+J8qfrIxv9TJ7Hsh+X7GG7kRQ='; style-src 'sha256-DgqSmRJN36E3Fg2OPuOWyEOeBbI56ieaCF3ygxFIhv8='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Noteseed demo · Noteseed</title>
@@ -11,7 +11,7 @@
 --mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--mono)}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--mono)}
 body{padding:18px 22px 22px}
 .wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -21,7 +21,6 @@ h1{margin:0;font:700 22px var(--sans);letter-spacing:-.01em}
 .tagline{color:var(--muted)}
 .sep{color:var(--dim)}
 #kb-title{color:var(--dim)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid rgba(182,156,255,.2);border-radius:6px;padding:6px 10px;display:flex;gap:8px;align-items:center}
 .chip span{color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
@@ -32,12 +31,12 @@ h1{margin:0;font:700 22px var(--sans);letter-spacing:-.01em}
 .right .panel:last-child{flex-grow:1}
 h2{margin:0;font:700 16px var(--sans)}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ph small{color:var(--dim);font-size:11px}
+.ph small{color:var(--dim);font-size:12px}
 .theme-card{display:flex;border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
 .theme-card:hover{border-color:rgba(182,156,255,.4)}
 .theme-card.on{background:rgba(182,156,255,.14)}
 .theme{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;min-height:46px;text-align:left;background:transparent;border:0;padding:8px 10px;color:var(--text);cursor:pointer;font:inherit}
-.open{flex-shrink:0;min-width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.08);color:var(--accent);cursor:pointer;font:inherit;font-size:11px}
+.open{flex-shrink:0;min-width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.08);color:var(--accent);cursor:pointer;font:inherit;font-size:12px}
 .open:hover{background:rgba(182,156,255,.14);color:#d9ccff}
 .theme:focus-visible,.open:focus-visible{outline-offset:-2px}
 dialog{width:min(640px,calc(100vw - 28px));max-height:min(80vh,760px);padding:0;background:var(--panel);color:var(--text);border:1px solid rgba(182,156,255,.35);border-radius:12px}
@@ -51,14 +50,14 @@ dialog::backdrop{background:rgba(10,8,18,.78)}
 #list-notes li{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.06)}
 .note{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 4px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .note:hover{color:#d9ccff}
-.note small{color:var(--dim);font-size:11px}
+.note small{color:var(--dim);font-size:12px}
 #list-notes a,.act{color:var(--accent);flex-shrink:0;padding:14px 4px}
 .act{background:transparent;border:0;font:inherit;cursor:pointer;min-width:44px}
 #list-notes a:hover,.act:hover{color:#d9ccff}
 #editor{width:min(720px,calc(100vw - 28px));max-height:min(92vh,900px)}
 #ed-form{display:flex;flex-direction:column;gap:12px;padding:4px 18px 18px;overflow-y:auto}
 #ed-form label,.lk{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;min-width:0}
-#ed-form input,#ed-form textarea{width:100%;background:#0a0812;border:1px solid rgba(182,156,255,.3);border-radius:6px;color:var(--text);padding:10px;font:inherit;font-size:13px;min-height:44px;color-scheme:dark}
+#ed-form input,#ed-form textarea{width:100%;background:#0a0812;border:1px solid rgba(182,156,255,.3);border-radius:6px;color:var(--text);padding:10px;font:inherit;font-size:14px;min-height:44px;color-scheme:dark}
 #ed-form textarea{min-height:170px;resize:vertical}
 #ed-form input:focus,#ed-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -74,12 +73,9 @@ dialog::backdrop{background:rgba(10,8,18,.78)}
 .bar{display:block;width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:2px}
 .bar>i{display:block;height:3px;border-radius:2px;background:var(--accent);transition:width .3s}
 .count{color:var(--muted)}
-.hint{margin:4px 0 0;color:var(--dim);font-size:11px}
-.entry{display:flex;gap:10px;align-items:flex-start;border-top:1px solid rgba(255,255,255,.05);padding-top:8px}
-.entry time{color:var(--dim);font-size:11px;width:78px;flex-shrink:0;padding-top:1px}
-.entry .dot{margin-top:5px;flex-shrink:0}
-.entry small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
-.stage{flex:999 1 560px;min-width:0;position:relative;height:clamp(440px,68vh,760px);background:radial-gradient(ellipse at 50% 40%,#171127 0%,var(--bg) 70%);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hint{margin:4px 0 0;color:var(--dim);font-size:12px}
+.stage{flex:999 1 560px;min-width:0;position:relative;height:clamp(440px,calc(100dvh - 236px),900px);background:radial-gradient(ellipse at 50% 40%,#171127 0%,var(--bg) 70%);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .zoom{position:absolute;left:14px;bottom:40px;display:flex;border:1px solid rgba(182,156,255,.35);border-radius:8px;overflow:hidden;background:rgba(17,14,28,.85)}
 .zoom button{min-width:44px;min-height:40px;background:transparent;border:0;color:var(--text);font:inherit;cursor:pointer}
@@ -87,7 +83,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:gra
 .zoom button:hover:not(:disabled){background:rgba(182,156,255,.16)}
 .zoom button:disabled{color:var(--dim);cursor:default}
 .zoom button:focus-visible{outline-offset:-2px}
-.ov{position:absolute;pointer-events:none;font-size:11px;color:var(--dim)}
+.ov{position:absolute;pointer-events:none;font-size:12px;color:var(--dim)}
 .ov.tl{top:14px;left:16px}.ov.tr{top:14px;right:16px;text-align:right;line-height:1.6}
 .ov.bc{bottom:12px;left:0;right:0;text-align:center;letter-spacing:.12em}
 .ov b{display:block;font:700 16px var(--sans);color:var(--text);margin-bottom:4px}
@@ -105,17 +101,60 @@ input[type=password]:focus,button:focus-visible,input[type=range]:focus-visible{
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:#0a0812;border-color:var(--accent);font-weight:700}
 .btn:disabled{opacity:.5;cursor:wait}
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--dim);font-size:11px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--dim);font-size:12px}
 .timeline{display:flex;align-items:center;gap:10px;flex:1 1 320px}
 input[type=range]{flex:1;accent-color:var(--accent);min-height:44px}
 #tl-label{min-width:120px}
 #themes,#journal{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(182,156,255,.35) transparent}
 #themes{max-height:340px}
 #journal .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-#journal .entry>div{min-width:0}
+#journal .jrow>span{min-width:0}
 #journal small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (min-width:1140px){.left,.right{height:clamp(440px,68vh,760px)}#themes{max-height:none}.right .panel{min-height:0}.right .panel:first-child{flex:1 1 0}.right .panel:last-child{flex:0 0 auto}}
-@media (max-width:640px){footer .btns,footer .timeline{flex:1 1 100%;min-width:0;flex-wrap:wrap}input[type=range]{min-width:0}.left,.right{max-width:none;flex-basis:100%}}
+.tools{display:flex;gap:8px;flex:1 1 420px;justify-content:flex-end;align-items:center}
+#search{flex:1 1 180px;max-width:380px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);background:var(--panel)}
+kbd{font:inherit;font-size:12px;border:1px solid rgba(182,156,255,.3);border-radius:4px;padding:0 6px;color:var(--dim)}
+.chip-btn{border:1px solid rgba(182,156,255,.25);border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:12px;padding:0 10px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;overflow-wrap:anywhere;text-align:left}
+.chip-btn:hover{border-color:var(--accent);color:#d9ccff}
+.jrow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.05);padding:8px 4px;color:var(--text);font:inherit;cursor:pointer}
+.jrow:hover,.nrow:hover{color:#d9ccff;background:rgba(182,156,255,.08)}
+.jrow time{color:var(--dim);font-size:12px;width:80px;flex-shrink:0;padding-top:1px}
+.jrow .dot{margin-top:6px;flex-shrink:0}
+.jrow small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.nrow{display:block;width:100%;min-height:29px;background:transparent;border:0;padding:3px 4px;color:var(--text);font:inherit;cursor:pointer;text-align:left}
+#fold{display:none}
+#reader{width:min(860px,calc(100vw - 28px));max-height:min(92vh,1100px)}
+#reader .dh{flex-wrap:wrap}
+#reader h2{flex:1 1 260px;font-size:20px;line-height:1.3}
+#rd-scroll{overflow-y:auto;padding:6px 22px 22px;border-top:1px solid transparent}
+#rd-scroll:focus-visible{outline:none;border-top-color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--dim);font-size:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.md{font-family:var(--sans);font-size:16px;line-height:1.65;max-width:72ch;overflow-wrap:anywhere}
+.md h3,.md h4,.md h5{font-family:var(--sans);line-height:1.3;margin:1.5em 0 .5em}
+.md h3{font-size:19px}.md h4{font-size:16px}.md h5{font-size:15px}
+.md p,.md .li{margin:.7em 0;white-space:pre-line}
+.md .li{display:flex;gap:9px;margin:.3em 0}.md .li>span:first-child{color:var(--accent);flex-shrink:0;min-width:1ch}.md .li>span:last-child{min-width:0}
+.md code,.md pre{font-family:var(--mono)}
+.md code{background:rgba(182,156,255,.13);border-radius:4px;padding:1px 5px;font-size:.92em}
+.md pre{background:#0a0812;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5}
+.md blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:rgba(182,156,255,.06);border-radius:0 8px 8px 0}
+.md blockquote>strong{display:block;margin-top:.6em}
+.md hr{border:0;border-top:1px solid var(--line);margin:1.6em 0}
+.md mark{background:rgba(253,224,71,.2);color:#fef3b0;border-radius:3px;padding:0 3px}
+.md .tw{overflow-x:auto;margin:1em 0}.md table{border-collapse:collapse;font-size:13px}.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:normal}.md th{background:rgba(182,156,255,.08)}
+.md a,.wiki{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.wiki{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.wiki:hover,.md a:hover{color:#d9ccff}
+.rel{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.rel h3{margin:0;font:700 15px var(--sans)}
+#editor.full{width:calc(100vw - 28px);height:calc(100dvh - 28px);max-width:none;max-height:none}
+#editor.full #ed-form{flex:1;min-height:0}
+#editor.full .extra{display:none}
+#editor.full .txt{flex:1}
+#editor.full #ed-body{flex:1;max-height:none;font-size:15px;line-height:1.6}
+#ed-body::-webkit-resizer{background:linear-gradient(135deg,transparent 45%,var(--accent) 45%,var(--accent) 55%,transparent 55%,transparent 68%,var(--accent) 68%,var(--accent) 78%,transparent 78%)}
+.lbl .chip-btn{flex-shrink:0;white-space:nowrap}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.more{color:var(--dim);padding:12px 4px}
 .credit{margin:0;width:100%;text-align:center;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
 .credit a{color:var(--accent)}.credit a:hover{color:#d9ccff}
 .drop #gate .card{border-style:dashed;border-color:var(--accent)}
@@ -123,6 +162,9 @@ body.embed{padding:0}
 body.embed header,body.embed .left,body.embed .right,body.embed footer{display:none}
 body.embed .stage{height:100vh;border:0;border-radius:0}
 @media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+@media (min-width:1140px){.left,.right{height:clamp(440px,calc(100dvh - 236px),900px)}#themes{max-height:none}.right .panel{min-height:0}.right .panel:first-child{flex:1 1 0}.right .panel:last-child{flex:0 0 auto}}
+@media (max-width:1139px){.stage{order:-1}#fold{display:block}.left.folded #themes,.left.folded .hint{display:none}}
+@media (max-width:640px){body{padding:0 14px 18px}header{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;gap:8px}.brand{gap:8px}.logo,.sep,.tagline{display:none}h1{font-size:18px}.tools{flex-wrap:wrap}#search{order:9;flex:1 1 100%;max-width:none}.tools kbd,#keys{display:none}.zoom{bottom:12px}#ov-legend{display:none}footer .btns,footer .timeline{flex:1 1 100%;min-width:0;flex-wrap:wrap}input[type=range]{min-width:0}.left,.right{max-width:none;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -135,25 +177,25 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     <span class="sep">·</span>
     <span id="kb-title">no knowledge loaded</span>
   </div>
-  <div class="chips">
-    <div class="chip"><span>notes</span><strong id="st-notes">0</strong></div>
-    <div class="chip"><span>links</span><strong id="st-links">0</strong></div>
-    <div class="chip"><span>themes</span><strong id="st-themes">0</strong></div>
-    <div class="chip"><i class="dot" aria-hidden="true"></i><span>latest</span><strong id="st-date">—</strong></div>
-    <div class="chip" id="unsaved" hidden><i class="dot" aria-hidden="true"></i>not exported yet</div>
+  <div class="tools">
+    <button class="btn" type="button" id="search" aria-keyshortcuts="/"><span>Search notes</span><kbd>/</kbd></button>
+    <button class="btn primary" type="button" id="new-note" title="New note (N)">New note</button>
+    <button class="btn" type="button" id="import" title="Open a knowledge file">Open file</button>
+    <button class="btn" type="button" id="export">Export</button>
+    <span class="chip" id="unsaved" hidden><i class="dot" aria-hidden="true"></i>not exported yet</span>
   </div>
 </header>
 
 <div class="layout">
   <aside class="panel left" aria-label="Themes">
-    <div class="ph"><h2>Themes</h2><small>isolate · open list</small></div>
+    <div class="ph"><h2>Themes <span class="count" id="st-themes">0</span></h2><button class="chip-btn" type="button" id="fold" aria-expanded="true" aria-controls="themes">Hide</button></div>
     <div id="themes"></div>
-    <p class="hint">Each note is a node. Notes that share a notion, or link to each other, are connected.</p>
+    <p class="hint">Click a theme to isolate it on the map, Open to list its notes. Notes that share a notion, or link to each other, are connected.</p>
   </aside>
 
   <section class="stage" aria-label="Knowledge brain">
-    <canvas id="brain" role="img" aria-label="Particle brain: each coloured point is a note, each arc a shared notion"></canvas>
-    <div class="ov tl"><b>Knowledge map</b>● grows with every note added</div>
+    <canvas id="brain" tabindex="0" role="application" aria-label="Knowledge map. Arrow keys turn it, plus and minus zoom, zero resets the view, Enter lists all the notes."></canvas>
+    <div class="ov tl"><b>Knowledge map</b>click a point to read the note</div>
     <div class="ov tr"><div id="ov-nodes">nodes 0</div><div id="ov-links">links 0</div><div id="ov-focus">focus · all</div></div>
     <div class="ov bc" id="ov-legend">themes · notes · notions · links</div>
     <div class="zoom" role="group" aria-label="Zoom">
@@ -171,6 +213,9 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
         <div class="btns">
           <button class="btn primary" type="submit" id="gate-ok"></button>
           <button class="btn" type="button" id="gate-file">Open a file…</button>
+          <button class="btn" type="button" id="gate-first">Create my first note</button>
+          <button class="btn" type="button" id="gate-demo">Try an example</button>
+          <button class="btn" type="button" id="gate-plain">Export without encryption</button>
           <button class="btn" type="button" id="gate-cancel">Cancel</button>
         </div>
       </form>
@@ -183,7 +228,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       <div id="journal"></div>
     </div>
     <div class="panel" aria-label="Shared notions">
-      <div class="ph"><h2>Shared notions</h2><small>notes</small></div>
+      <div class="ph"><h2>Shared notions</h2><small>click to list</small></div>
       <div id="notions"></div>
     </div>
   </aside>
@@ -191,26 +236,33 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
 
 <dialog id="list" aria-labelledby="list-title">
   <div class="dh"><i class="sw" id="list-sw" aria-hidden="true"></i><h2 id="list-title"></h2><button class="btn" type="button" id="list-new">New note</button><button class="btn" type="button" id="list-close">Close</button></div>
-  <input type="search" id="list-filter" placeholder="Filter by title or notion" aria-label="Filter notes by title or notion">
+  <input type="search" id="list-filter" placeholder="Search titles, notions and text" aria-label="Search titles, notions and text">
   <ul id="list-notes"></ul>
+</dialog>
+
+<dialog id="reader" aria-labelledby="rd-title">
+  <div class="dh"><h2 id="rd-title"></h2>
+    <button class="btn" type="button" id="rd-back">← Back</button><button class="btn" type="button" id="rd-map">Show on map</button><button class="btn" type="button" id="rd-edit">Edit</button><button class="btn" type="button" id="rd-close">Close</button></div>
+  <div id="rd-scroll" tabindex="0" aria-labelledby="rd-title"><div class="meta" id="rd-meta"></div><div class="md" id="rd-body"></div><div class="rel" id="rd-links"></div></div>
 </dialog>
 
 <dialog id="editor" aria-labelledby="ed-heading">
   <div class="dh"><h2 id="ed-heading"></h2><button class="btn" type="button" id="ed-close">Cancel</button></div>
   <form id="ed-form" novalidate>
     <label>Title<input id="ed-title" maxlength="200" autocomplete="off"></label>
-    <div class="two">
+    <div class="two extra">
       <label>Theme<input id="ed-theme" maxlength="80" list="ed-themes" autocomplete="off"></label>
       <label>Date<input id="ed-date" type="date"></label>
     </div>
-    <label>Notions, separated by commas<input id="ed-notions" autocomplete="off" placeholder="ssh, encryption"></label>
-    <label>Text (markdown). Write [[Note title]] to link to another note<textarea id="ed-body" maxlength="200000" spellcheck="true"></textarea></label>
-    <div class="lk"><span>Linked notes</span><div class="tags" id="ed-links"></div>
+    <label class="extra">Notions, separated by commas<input id="ed-notions" autocomplete="off" placeholder="ssh, encryption"></label>
+    <div class="lk txt"><div class="lbl"><label for="ed-body">Text (markdown). Write [[Note title]] to link to another note</label><button class="chip-btn" type="button" id="ed-full" aria-pressed="false">Expand</button></div>
+      <textarea id="ed-body" maxlength="200000" spellcheck="true"></textarea></div>
+    <div class="lk extra"><span>Linked notes</span><div class="tags" id="ed-links"></div>
       <input id="ed-link" list="ed-titles" autocomplete="off" placeholder="Type a title to add a link" aria-label="Add a link to a note"></div>
-    <label>Address (optional)<input id="ed-url" autocomplete="off" inputmode="url" placeholder="https://…"></label>
+    <label class="extra">Address (optional)<input id="ed-url" autocomplete="off" inputmode="url" placeholder="https://…"></label>
     <p class="err" id="ed-err" role="alert"></p>
     <div class="btns">
-      <button class="btn primary" type="submit">Save note</button>
+      <button class="btn primary" type="submit" title="Ctrl + Enter">Save note</button>
       <button class="btn" type="button" id="ed-export">Export .md</button>
       <button class="btn danger push" type="button" id="ed-delete">Delete</button>
     </div>
@@ -226,18 +278,12 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     <input type="range" id="timeline" min="0" max="0" value="0" aria-label="Timeline: number of notes shown">
     <span id="tl-label">—</span>
   </div>
-  <div class="btns">
-    <button class="btn primary" type="button" id="new-note">New note</button>
-    <button class="btn" type="button" id="import">Import…</button>
-    <button class="btn" type="button" id="export-enc">Export encrypted</button>
-    <button class="btn" type="button" id="export-plain">Export (not encrypted)</button>
-  </div>
   <input type="file" id="file" accept=".noteseed,.json,application/json" hidden>
-  <p class="credit">An independent project by <a href="https://johlem.net" target="_blank" rel="noopener noreferrer">johlem.net</a></p>
+  <p class="credit"><span id="keys"><kbd>/</kbd> search · <kbd>N</kbd> new note · <kbd>+</kbd> <kbd>−</kbd> zoom · </span>An independent project by <a href="https://johlem.net" target="_blank" rel="noopener noreferrer">johlem.net</a></p>
 </footer>
 </div>
 <noscript>Noteseed needs JavaScript to draw the knowledge map.</noscript>
-<script type="application/json" id="noteseed-data">{"format":"noteseed-knowledge","version":1,"title":"Noteseed demo","exportedAt":"2026-12-25T14:17:59.637Z","notes":[{"id":"ai/embeddings.md","title":"Embeddings","theme":"ai","notions":["embeddings","vectors"],"links":[],"date":"2026-11-01","url":"","body":"# Embeddings\n\nSample note about Embeddings."},{"id":"ai/local-llms.md","title":"Local LLMs","theme":"ai","notions":["tokens","memory"],"links":[],"date":"2026-12-08","url":"","body":"# Local LLMs\n\nSample note about Local LLMs."},{"id":"ai/prompt-injection.md","title":"Prompt injection","theme":"ai","notions":["tokens","owasp","rules"],"links":[],"date":"2026-11-29","url":"","body":"# Prompt injection\n\nSample note about Prompt injection."},{"id":"ai/rag.md","title":"RAG","theme":"ai","notions":["embeddings","search","tokens"],"links":["ai/embeddings.md"],"date":"2026-11-15","url":"","body":"# RAG\n\nSample note about RAG. See also [[Embeddings]]."},{"id":"ai/transformers.md","title":"Transformers","theme":"ai","notions":["attention","tokens"],"links":[],"date":"2026-10-10","url":"","body":"# Transformers\n\nSample note about Transformers."},{"id":"crypto/aes.md","title":"AES","theme":"crypto","notions":["encryption","symmetric"],"links":[],"date":"2026-10-17","url":"","body":"# AES\n\nSample note about AES."},{"id":"crypto/digital-signatures.md","title":"Digital signatures","theme":"crypto","notions":["hashing","asymmetric","certificates"],"links":["crypto/hashing.md"],"date":"2026-11-22","url":"","body":"# Digital signatures\n\nSample note about Digital signatures. See also [[Hashing]]."},{"id":"crypto/hashing.md","title":"Hashing","theme":"crypto","notions":["hashing","integrity"],"links":[],"date":"2026-10-04","url":"","body":"# Hashing\n\nSample note about Hashing."},{"id":"crypto/pki.md","title":"PKI","theme":"crypto","notions":["certificates","tls","identity"],"links":[],"date":"2026-11-08","url":"","body":"# PKI\n\nSample note about PKI."},{"id":"crypto/rsa.md","title":"RSA","theme":"crypto","notions":["encryption","asymmetric","certificates"],"links":[],"date":"2026-10-25","url":"","body":"# RSA\n\nSample note about RSA."},{"id":"grc/dora.md","title":"DORA","theme":"grc","notions":["risk","resilience"],"links":[],"date":"2026-10-11","url":"","body":"# DORA\n\nSample note about DORA."},{"id":"grc/iam.md","title":"IAM","theme":"grc","notions":["identity","permissions","controls"],"links":[],"date":"2026-11-24","url":"","body":"# IAM\n\nSample note about IAM."},{"id":"grc/incident-management.md","title":"Incident management","theme":"grc","notions":["incidents","logs"],"links":["grc/nis2.md"],"date":"2026-12-05","url":"","body":"# Incident management\n\nSample note about Incident management. See also [[NIS2]]."},{"id":"grc/iso-27001.md","title":"ISO 27001","theme":"grc","notions":["risk","controls"],"links":[],"date":"2026-11-10","url":"","body":"# ISO 27001\n\nSample note about ISO 27001."},{"id":"grc/nis2.md","title":"NIS2","theme":"grc","notions":["risk","incidents"],"links":["grc/dora.md"],"date":"2026-10-27","url":"","body":"# NIS2\n\nSample note about NIS2. See also [[DORA]]."},{"id":"linux/cron.md","title":"cron","theme":"linux","notions":["services","scheduling"],"links":[],"date":"2026-11-28","url":"","body":"# cron\n\nSample note about cron."},{"id":"linux/grep-and-awk.md","title":"grep and awk","theme":"linux","notions":["text","logs"],"links":[],"date":"2026-10-31","url":"","body":"# grep and awk\n\nSample note about grep and awk."},{"id":"linux/linux-permissions.md","title":"Linux permissions","theme":"linux","notions":["files","permissions"],"links":[],"date":"2026-10-03","url":"","body":"# Linux permissions\n\nSample note about Linux permissions."},{"id":"linux/processes-and-signals.md","title":"Processes and signals","theme":"linux","notions":["processes","signals"],"links":[],"date":"2026-11-14","url":"","body":"# Processes and signals\n\nSample note about Processes and signals."},{"id":"linux/systemd.md","title":"systemd","theme":"linux","notions":["services","logs"],"links":[],"date":"2026-10-18","url":"","body":"# systemd\n\nSample note about systemd."},{"id":"network/dns.md","title":"DNS","theme":"network","notions":["dns","udp"],"links":[],"date":"2026-11-12","url":"","body":"# DNS\n\nSample note about DNS."},{"id":"network/netcat.md","title":"netcat","theme":"network","notions":["tcp","ports","shell"],"links":["network/tcpdump.md"],"date":"2026-10-08","url":"","body":"# netcat\n\nSample note about netcat. See also [[tcpdump]]."},{"id":"network/nftables-firewall.md","title":"nftables firewall","theme":"network","notions":["ports","rules","linux"],"links":[],"date":"2026-10-29","url":"","body":"# nftables firewall\n\nSample note about nftables firewall."},{"id":"network/reverse-proxy.md","title":"Reverse proxy","theme":"network","notions":["http","proxy","tls"],"links":[],"date":"2026-10-22","url":"","body":"# Reverse proxy\n\nSample note about Reverse proxy."},{"id":"network/scp.md","title":"scp","theme":"network","notions":["ssh","files"],"links":["network/ssh-tunnels.md"],"date":"2026-12-06","url":"","body":"# scp\n\nSample note about scp. See also [[SSH tunnels]]."},{"id":"network/ssh-tunnels.md","title":"SSH tunnels","theme":"network","notions":["ssh","encryption","ports","proxy"],"links":[],"date":"2026-10-15","url":"","body":"# SSH tunnels\n\nSample note about SSH tunnels."},{"id":"network/tcpdump.md","title":"tcpdump","theme":"network","notions":["packets","tcp","capture"],"links":[],"date":"2026-10-01","url":"","body":"# tcpdump\n\nSample note about tcpdump."},{"id":"network/tls.md","title":"TLS","theme":"network","notions":["tls","encryption","certificates"],"links":["crypto/pki.md"],"date":"2026-11-19","url":"","body":"# TLS\n\nSample note about TLS. See also [[PKI]]."},{"id":"network/tmux.md","title":"tmux","theme":"network","notions":["terminal","ssh"],"links":[],"date":"2026-11-26","url":"","body":"# tmux\n\nSample note about tmux."},{"id":"network/waf.md","title":"WAF","theme":"network","notions":["http","rules","owasp"],"links":[],"date":"2026-11-05","url":"","body":"# WAF\n\nSample note about WAF."},{"id":"reverse/debugging-with-gdb.md","title":"Debugging with gdb","theme":"reverse","notions":["registers","processes"],"links":[],"date":"2026-11-21","url":"","body":"# Debugging with gdb\n\nSample note about Debugging with gdb."},{"id":"reverse/elf-format.md","title":"ELF format","theme":"reverse","notions":["binaries","memory"],"links":["reverse/x86-assembly.md"],"date":"2026-10-24","url":"","body":"# ELF format\n\nSample note about ELF format. See also [[x86 assembly]]."},{"id":"reverse/ghidra.md","title":"Ghidra","theme":"reverse","notions":["binaries","decompilation"],"links":[],"date":"2026-11-07","url":"","body":"# Ghidra\n\nSample note about Ghidra."},{"id":"reverse/obfuscation.md","title":"Obfuscation","theme":"reverse","notions":["binaries","encryption"],"links":[],"date":"2026-12-03","url":"","body":"# Obfuscation\n\nSample note about Obfuscation."},{"id":"reverse/x86-assembly.md","title":"x86 assembly","theme":"reverse","notions":["registers","memory"],"links":[],"date":"2026-10-13","url":"","body":"# x86 assembly\n\nSample note about x86 assembly."},{"id":"windows/active-directory.md","title":"Active Directory","theme":"windows","notions":["ad","kerberos","identity"],"links":[],"date":"2026-10-06","url":"","body":"# Active Directory\n\nSample note about Active Directory."},{"id":"windows/exchange.md","title":"Exchange","theme":"windows","notions":["email","ad"],"links":[],"date":"2026-11-17","url":"","body":"# Exchange\n\nSample note about Exchange."},{"id":"windows/kerberos.md","title":"Kerberos","theme":"windows","notions":["kerberos","encryption","tickets"],"links":["windows/active-directory.md"],"date":"2026-10-20","url":"","body":"# Kerberos\n\nSample note about Kerberos. See also [[Active Directory]]."},{"id":"windows/powershell.md","title":"PowerShell","theme":"windows","notions":["scripting","ad"],"links":[],"date":"2026-11-03","url":"","body":"# PowerShell\n\nSample note about PowerShell."},{"id":"windows/windows-event-logs.md","title":"Windows event logs","theme":"windows","notions":["logs","events"],"links":[],"date":"2026-12-01","url":"","body":"# Windows event logs\n\nSample note about Windows event logs."}]}</script>
+<script type="application/json" id="noteseed-data">{"format":"noteseed-knowledge","version":1,"title":"Noteseed demo","exportedAt":"2026-12-25T14:39:08.997Z","notes":[{"id":"ai/embeddings.md","title":"Embeddings","theme":"ai","notions":["embeddings","vectors"],"links":[],"date":"2026-11-01","url":"","body":"# Embeddings\n\nSample note about Embeddings."},{"id":"ai/local-llms.md","title":"Local LLMs","theme":"ai","notions":["tokens","memory"],"links":[],"date":"2026-12-08","url":"","body":"# Local LLMs\n\nSample note about Local LLMs."},{"id":"ai/prompt-injection.md","title":"Prompt injection","theme":"ai","notions":["tokens","owasp","rules"],"links":[],"date":"2026-11-29","url":"","body":"# Prompt injection\n\nSample note about Prompt injection."},{"id":"ai/rag.md","title":"RAG","theme":"ai","notions":["embeddings","search","tokens"],"links":["ai/embeddings.md"],"date":"2026-11-15","url":"","body":"# RAG\n\nSample note about RAG. See also [[Embeddings]]."},{"id":"ai/transformers.md","title":"Transformers","theme":"ai","notions":["attention","tokens"],"links":[],"date":"2026-10-10","url":"","body":"# Transformers\n\nSample note about Transformers."},{"id":"crypto/aes.md","title":"AES","theme":"crypto","notions":["encryption","symmetric"],"links":[],"date":"2026-10-17","url":"","body":"# AES\n\nSample note about AES."},{"id":"crypto/digital-signatures.md","title":"Digital signatures","theme":"crypto","notions":["hashing","asymmetric","certificates"],"links":["crypto/hashing.md"],"date":"2026-11-22","url":"","body":"# Digital signatures\n\nSample note about Digital signatures. See also [[Hashing]]."},{"id":"crypto/hashing.md","title":"Hashing","theme":"crypto","notions":["hashing","integrity"],"links":[],"date":"2026-10-04","url":"","body":"# Hashing\n\nSample note about Hashing."},{"id":"crypto/pki.md","title":"PKI","theme":"crypto","notions":["certificates","tls","identity"],"links":[],"date":"2026-11-08","url":"","body":"# PKI\n\nSample note about PKI."},{"id":"crypto/rsa.md","title":"RSA","theme":"crypto","notions":["encryption","asymmetric","certificates"],"links":[],"date":"2026-10-25","url":"","body":"# RSA\n\nSample note about RSA."},{"id":"grc/dora.md","title":"DORA","theme":"grc","notions":["risk","resilience"],"links":[],"date":"2026-10-11","url":"","body":"# DORA\n\nSample note about DORA."},{"id":"grc/iam.md","title":"IAM","theme":"grc","notions":["identity","permissions","controls"],"links":[],"date":"2026-11-24","url":"","body":"# IAM\n\nSample note about IAM."},{"id":"grc/incident-management.md","title":"Incident management","theme":"grc","notions":["incidents","logs"],"links":["grc/nis2.md"],"date":"2026-12-05","url":"","body":"# Incident management\n\nSample note about Incident management. See also [[NIS2]]."},{"id":"grc/iso-27001.md","title":"ISO 27001","theme":"grc","notions":["risk","controls"],"links":[],"date":"2026-11-10","url":"","body":"# ISO 27001\n\nSample note about ISO 27001."},{"id":"grc/nis2.md","title":"NIS2","theme":"grc","notions":["risk","incidents"],"links":["grc/dora.md"],"date":"2026-10-27","url":"","body":"# NIS2\n\nSample note about NIS2. See also [[DORA]]."},{"id":"linux/cron.md","title":"cron","theme":"linux","notions":["services","scheduling"],"links":[],"date":"2026-11-28","url":"","body":"# cron\n\nSample note about cron."},{"id":"linux/grep-and-awk.md","title":"grep and awk","theme":"linux","notions":["text","logs"],"links":[],"date":"2026-10-31","url":"","body":"# grep and awk\n\nSample note about grep and awk."},{"id":"linux/linux-permissions.md","title":"Linux permissions","theme":"linux","notions":["files","permissions"],"links":[],"date":"2026-10-03","url":"","body":"# Linux permissions\n\nSample note about Linux permissions."},{"id":"linux/processes-and-signals.md","title":"Processes and signals","theme":"linux","notions":["processes","signals"],"links":[],"date":"2026-11-14","url":"","body":"# Processes and signals\n\nSample note about Processes and signals."},{"id":"linux/systemd.md","title":"systemd","theme":"linux","notions":["services","logs"],"links":[],"date":"2026-10-18","url":"","body":"# systemd\n\nSample note about systemd."},{"id":"network/dns.md","title":"DNS","theme":"network","notions":["dns","udp"],"links":[],"date":"2026-11-12","url":"","body":"# DNS\n\nSample note about DNS."},{"id":"network/netcat.md","title":"netcat","theme":"network","notions":["tcp","ports","shell"],"links":["network/tcpdump.md"],"date":"2026-10-08","url":"","body":"# netcat\n\nSample note about netcat. See also [[tcpdump]]."},{"id":"network/nftables-firewall.md","title":"nftables firewall","theme":"network","notions":["ports","rules","linux"],"links":[],"date":"2026-10-29","url":"","body":"# nftables firewall\n\nSample note about nftables firewall."},{"id":"network/reverse-proxy.md","title":"Reverse proxy","theme":"network","notions":["http","proxy","tls"],"links":[],"date":"2026-10-22","url":"","body":"# Reverse proxy\n\nSample note about Reverse proxy."},{"id":"network/scp.md","title":"scp","theme":"network","notions":["ssh","files"],"links":["network/ssh-tunnels.md"],"date":"2026-12-06","url":"","body":"# scp\n\nSample note about scp. See also [[SSH tunnels]]."},{"id":"network/ssh-tunnels.md","title":"SSH tunnels","theme":"network","notions":["ssh","encryption","ports","proxy"],"links":[],"date":"2026-10-15","url":"","body":"# SSH tunnels\n\nSample note about SSH tunnels."},{"id":"network/tcpdump.md","title":"tcpdump","theme":"network","notions":["packets","tcp","capture"],"links":[],"date":"2026-10-01","url":"","body":"# tcpdump\n\nSample note about tcpdump."},{"id":"network/tls.md","title":"TLS","theme":"network","notions":["tls","encryption","certificates"],"links":["crypto/pki.md"],"date":"2026-11-19","url":"","body":"# TLS\n\nSample note about TLS. See also [[PKI]]."},{"id":"network/tmux.md","title":"tmux","theme":"network","notions":["terminal","ssh"],"links":[],"date":"2026-11-26","url":"","body":"# tmux\n\nSample note about tmux."},{"id":"network/waf.md","title":"WAF","theme":"network","notions":["http","rules","owasp"],"links":[],"date":"2026-11-05","url":"","body":"# WAF\n\nSample note about WAF."},{"id":"reverse/debugging-with-gdb.md","title":"Debugging with gdb","theme":"reverse","notions":["registers","processes"],"links":[],"date":"2026-11-21","url":"","body":"# Debugging with gdb\n\nSample note about Debugging with gdb."},{"id":"reverse/elf-format.md","title":"ELF format","theme":"reverse","notions":["binaries","memory"],"links":["reverse/x86-assembly.md"],"date":"2026-10-24","url":"","body":"# ELF format\n\nSample note about ELF format. See also [[x86 assembly]]."},{"id":"reverse/ghidra.md","title":"Ghidra","theme":"reverse","notions":["binaries","decompilation"],"links":[],"date":"2026-11-07","url":"","body":"# Ghidra\n\nSample note about Ghidra."},{"id":"reverse/obfuscation.md","title":"Obfuscation","theme":"reverse","notions":["binaries","encryption"],"links":[],"date":"2026-12-03","url":"","body":"# Obfuscation\n\nSample note about Obfuscation."},{"id":"reverse/x86-assembly.md","title":"x86 assembly","theme":"reverse","notions":["registers","memory"],"links":[],"date":"2026-10-13","url":"","body":"# x86 assembly\n\nSample note about x86 assembly."},{"id":"windows/active-directory.md","title":"Active Directory","theme":"windows","notions":["ad","kerberos","identity"],"links":[],"date":"2026-10-06","url":"","body":"# Active Directory\n\nSample note about Active Directory."},{"id":"windows/exchange.md","title":"Exchange","theme":"windows","notions":["email","ad"],"links":[],"date":"2026-11-17","url":"","body":"# Exchange\n\nSample note about Exchange."},{"id":"windows/kerberos.md","title":"Kerberos","theme":"windows","notions":["kerberos","encryption","tickets"],"links":["windows/active-directory.md"],"date":"2026-10-20","url":"","body":"# Kerberos\n\nSample note about Kerberos. See also [[Active Directory]]."},{"id":"windows/powershell.md","title":"PowerShell","theme":"windows","notions":["scripting","ad"],"links":[],"date":"2026-11-03","url":"","body":"# PowerShell\n\nSample note about PowerShell."},{"id":"windows/windows-event-logs.md","title":"Windows event logs","theme":"windows","notions":["logs","events"],"links":[],"date":"2026-12-01","url":"","body":"# Windows event logs\n\nSample note about Windows event logs."}]}</script>
 <script id="noteseed-app">
 'use strict';
 // Shared by the CLI (Node) and the viewer page (browser): no imports, no Node APIs.
@@ -508,6 +554,132 @@ async function decryptJson(env, passphrase) {
 }
 
 
+// Shared by the tests (Node) and the viewer page: no imports, no DOM, no HTML output.
+// Turns markdown into a plain tree. The page builds elements from it with textContent,
+// so nothing in a note can become live HTML. HTML tags in notes are dropped, their text kept.
+// Every repetition below is bounded: notes come from untrusted files.
+
+const MD_TAGS = /(`[^`]{1,500}`)|<!--[\s\S]{0,2000}?-->|<\/?[a-zA-Z][^<>]{0,500}>/g;
+const MD_ENTITIES = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#39;': "'", '&nbsp;': '\u00a0' };
+const MD_INLINE = new RegExp([
+  '\\\\([\\\\`*_{}\\[\\]()#+.!|=>-])', //                                   1 escaped character
+  '`([^`]{1,500})`', //                                                      2 code
+  '\\[\\[([^\\]|#]{1,300})(?:#[^\\]|]{0,300})?(?:\\|([^\\]]{1,300}))?\\]\\]', // 3 wiki target, 4 label
+  '(!?)\\[([^\\]]{0,500})\\]\\(([^()\\s]{1,2000})(?:\\s"[^"]{0,300}")?\\)', //   5 image mark, 6 label, 7 address
+  '\\*\\*((?:(?!\\*\\*)[^]){1,1000})\\*\\*', //                              8 strong
+  '==((?:(?!==)[^]){1,1000})==', //                                          9 highlight
+  '(?<![\\p{L}\\p{N}*])\\*(?![\\s*])([^*]{1,1000})\\*(?!\\*)', //           10 emphasis
+  '(?<![\\p{L}\\p{N}_])_(?![\\s_])([^_]{1,1000})_(?![\\p{L}\\p{N}_])', //   11 emphasis
+  '(https?:\\/\\/[^\\s<>()"\'`|]{1,2000})', //                              12 bare address
+].join('|'), 'gu');
+
+const mdText = (s) => s.replace(/&(?:lt|gt|amp|quot|nbsp|#39);/g, (m) => MD_ENTITIES[m]);
+
+function mdInline(source, depth = 0) {
+  const text = depth ? source : source.replace(/<br\s?\/?>/gi, '\n').replace(MD_TAGS, (m, code) => code || '');
+  const out = [];
+  const push = (s) => { if (s) out.push({ t: 'text', v: mdText(s) }); };
+  const inner = (s) => (depth < 4 ? mdInline(s, depth + 1) : [{ t: 'text', v: mdText(s) }]);
+  let last = 0;
+  for (const m of text.matchAll(MD_INLINE)) {
+    push(text.slice(last, m.index));
+    last = m.index + m[0].length;
+    if (m[1]) out.push({ t: 'text', v: m[1] });
+    else if (m[2]) out.push({ t: 'code', v: m[2] });
+    else if (m[3]) out.push({ t: 'wiki', target: m[3].trim().toLowerCase(), v: (m[4] || m[3]).trim() });
+    else if (m[7]) {
+      if (m[5]) out.push({ t: 'text', v: `[image: ${m[6] || 'no description'}]` });
+      else out.push({ t: 'link', href: m[7], c: inner(m[6] || m[7]) });
+    } else if (m[8]) out.push({ t: 'strong', c: inner(m[8]) });
+    else if (m[9]) out.push({ t: 'mark', c: inner(m[9]) });
+    else if (m[10] || m[11]) out.push({ t: 'em', c: inner(m[10] || m[11]) });
+    else if (m[12]) {
+      const href = m[12].replace(/[.,;:!?]+$/, '');
+      out.push({ t: 'link', href, c: [{ t: 'text', v: href }] });
+      push(m[12].slice(href.length));
+    }
+  }
+  push(text.slice(last));
+  return out;
+}
+
+const MD_ITEM = /^(\s{0,40})([-*+]|\d{1,9}[.)])\s(.*)$/;
+const mdIsRule = (l) => l.length < 200 && /^([-*_])\1{2,}$/.test(l.replace(/\s/g, ''));
+const mdIsDivider = (l) => l !== undefined && l.length < 2000 && /^[\s:|-]+$/.test(l) && l.includes('-') && l.includes('|');
+
+function mdCells(line) {
+  const cells = ['']; let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '\\' && s[i + 1] === '|') { cells[cells.length - 1] += '|'; i++; }
+    else if (s[i] === '|') cells.push('');
+    else cells[cells.length - 1] += s[i];
+  }
+  return cells.map((c) => mdInline(c.trim()));
+}
+
+function parseMarkdown(source, depth = 0) {
+  const lines = source.split('\n');
+  const blocks = [];
+  let para = [];
+  const flush = () => {
+    if (!para.length) return;
+    const c = mdInline(para.join('\n'));
+    if (c.some((x) => x.t !== 'text' || x.v.trim())) blocks.push({ t: 'p', c });
+    para = [];
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const fence = line.match(/^\s{0,3}(`{3,20}|~{3,20})/);
+    if (fence) {
+      flush();
+      const code = [];
+      for (i++; i < lines.length && !lines[i].trim().startsWith(fence[1]); i++) code.push(lines[i]);
+      blocks.push({ t: 'pre', v: code.join('\n') });
+      continue;
+    }
+    if (!line.trim()) { flush(); continue; }
+    const head = line.match(/^(#{1,6})\s(.*)$/);
+    if (head) { flush(); blocks.push({ t: 'h', level: head[1].length, c: mdInline(head[2].trim()) }); continue; }
+    if (mdIsRule(line)) { flush(); blocks.push({ t: 'hr' }); continue; }
+    if (/^\s{0,3}>/.test(line)) {
+      flush();
+      const quote = [];
+      for (; i < lines.length && /^\s{0,3}>/.test(lines[i]); i++) quote.push(lines[i].replace(/^\s{0,3}> ?/, ''));
+      i--;
+      const call = quote[0].match(/^\[!\w{1,30}\][-+]?(.*)$/);
+      const body = (call ? quote.slice(1) : quote).join('\n');
+      blocks.push({ t: 'quote', title: call ? mdInline(call[1].trim()) : null, c: depth < 4 ? parseMarkdown(body, depth + 1) : [{ t: 'p', c: mdInline(body) }] });
+      continue;
+    }
+    if (line.includes('|') && mdIsDivider(lines[i + 1])) {
+      flush();
+      const table = { t: 'table', head: mdCells(line), rows: [] };
+      for (i += 2; i < lines.length && lines[i].includes('|') && lines[i].trim(); i++) table.rows.push(mdCells(lines[i]).slice(0, 50));
+      i--;
+      blocks.push(table);
+      continue;
+    }
+    if (MD_ITEM.test(line)) {
+      flush();
+      const items = [];
+      for (; i < lines.length && lines[i].trim(); i++) {
+        const it = lines[i].match(MD_ITEM);
+        if (it) items.push({ depth: Math.min(5, Math.floor(it[1].replace(/\t/g, '    ').length / 2)), mark: /\d/.test(it[2]) ? it[2] : '•', text: it[3] });
+        else items[items.length - 1].text += `\n${lines[i].trim()}`;
+      }
+      i--;
+      blocks.push({ t: 'list', items: items.map(({ text, ...x }) => ({ ...x, c: mdInline(text) })) });
+      continue;
+    }
+    para.push(line);
+  }
+  flush();
+  return blocks;
+}
+
+
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -578,7 +750,7 @@ async function decryptJson(env, passphrase) {
     past = []; setDirty(false); hideToast();
     if ($('list').open) $('list').close();
     resetView(); S.pin = -1; S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
-    S.shown = reduceMotion ? G.notes.length : 0;
+    S.shown = document.body.classList.contains('embed') && !reduceMotion ? 0 : G.notes.length; // Replay shows the growth
     S.lastPanel = -1;
     setPlayLabel();
     hideGate();
@@ -601,9 +773,9 @@ async function decryptJson(env, passphrase) {
 
   // ---------- gate: import / unlock / encrypt-export ----------
   const GATE = {
-    import: { title: 'Open your knowledge', text: 'Choose or drop a Noteseed knowledge file (.noteseed or .json). It is read in this page only — nothing is uploaded.', ok: 'Open a file…', pass: false, pass2: false, file: false, cancel: () => !!G },
+    import: { title: 'Open your knowledge', text: 'Choose or drop a Noteseed knowledge file (.noteseed or .json). It is read in this page only — nothing is uploaded.', ok: 'Open a file…', pass: false, pass2: false, file: false, start: true, cancel: () => !!G },
     unlock: { title: 'This knowledge is encrypted', text: 'Enter the passphrase. Decryption happens in this page, on this device.', ok: 'Unlock', pass: true, pass2: false, file: true, cancel: () => !!G },
-    export: { title: 'Export encrypted', text: 'Choose a passphrase (12+ characters). Without it the file cannot be opened — there is no recovery.', ok: 'Encrypt and download', pass: true, pass2: true, file: false, cancel: () => true },
+    export: { title: 'Export your knowledge', text: 'Choose a passphrase (12+ characters). Without it the file cannot be opened — there is no recovery.', plain: true, ok: 'Encrypt and download', pass: true, pass2: true, file: false, cancel: () => true },
   };
   function showGate(mode, err = '') {
     gateMode = mode;
@@ -614,6 +786,8 @@ async function decryptJson(env, passphrase) {
     $('gate-pass-wrap').hidden = !g.pass;
     $('gate-pass2-wrap').hidden = !g.pass2;
     $('gate-file').hidden = !g.file;
+    $('gate-first').hidden = $('gate-demo').hidden = !g.start;
+    $('gate-plain').hidden = !g.plain;
     $('gate-cancel').hidden = !g.cancel();
     $('gate-pass').value = ''; $('gate-pass2').value = '';
     $('gate-pass').autocomplete = mode === 'export' ? 'new-password' : 'current-password';
@@ -639,7 +813,7 @@ async function decryptJson(env, passphrase) {
         if (pass !== $('gate-pass2').value) throw new Error('Passphrases do not match');
         const env = await encryptJson(bundle, pass);
         download(JSON.stringify(env), `${slug(G.title)}.noteseed`);
-        setDirty(false);
+        exported();
         hideGate();
       }
     } catch (err) {
@@ -652,8 +826,19 @@ async function decryptJson(env, passphrase) {
   $('gate-cancel').addEventListener('click', () => { pending = null; hideGate(); });
   $('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
   $('import').addEventListener('click', () => $('file').click());
-  $('export-plain').addEventListener('click', () => { if (bundle) { download(JSON.stringify(bundle, null, 2), `${slug(G.title)}.json`); setDirty(false); } });
-  $('export-enc').addEventListener('click', () => { if (bundle) showGate('export'); });
+  $('export').addEventListener('click', () => { if (bundle) showGate('export'); else toast('There is nothing to export yet'); });
+  $('gate-plain').addEventListener('click', () => { download(JSON.stringify(bundle, null, 2), `${slug(G.title)}.json`); exported(); hideGate(); });
+  $('gate-first').addEventListener('click', () => openEditor(null));
+  $('gate-demo').addEventListener('click', () => load({ format: FORMAT, version: 1, title: 'Example', notes: EXAMPLE }));
+  const EXAMPLE = [
+    { id: 'start/welcome.md', title: 'Welcome', theme: 'start', notions: ['notes', 'links'], date: '2026-01-01', body: 'This small example shows how **Noteseed** works.\n\n- Each note is a point on the map.\n- Two notes that share a *notion* are connected.\n- So are two notes that link to each other, like this: [[Bread]].\n\nPress **Edit** to change this note, or read [[Export your work]].' },
+    { id: 'start/export.md', title: 'Export your work', theme: 'start', notions: ['notes', 'files', 'encryption'], date: '2026-01-02', body: 'Changes stay in this page until you press **Export**. The next time, press **Open file** and choose the exported file.\n\nYou can protect it with a passphrase.' },
+    { id: 'cooking/bread.md', title: 'Bread', theme: 'cooking', notions: ['yeast', 'heat', 'time'], date: '2026-01-03', body: 'Flour, water, salt and yeast. The slow part does the work: see [[Fermentation]].' },
+    { id: 'cooking/tea.md', title: 'Tea', theme: 'cooking', notions: ['heat', 'time', 'leaves'], date: '2026-01-04', body: 'Green tea likes water at about 75 °C, black tea at about 95 °C.' },
+    { id: 'biology/fermentation.md', title: 'Fermentation', theme: 'biology', notions: ['yeast', 'sugar', 'time'], date: '2026-01-05', body: 'Yeast turns sugar into gas and alcohol. In [[Bread]], the gas makes the dough rise.' },
+    { id: 'biology/photosynthesis.md', title: 'Photosynthesis', theme: 'biology', notions: ['leaves', 'light', 'sugar'], date: '2026-01-06', body: 'Leaves use light to make sugar from water and carbon dioxide.' },
+    { id: 'physics/light.md', title: 'Light', theme: 'physics', notions: ['light', 'heat'], date: '2026-01-07', body: 'Light carries energy. A dark object turns more of it into heat.' },
+  ];
   window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
   window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
   window.addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
@@ -684,48 +869,183 @@ async function decryptJson(env, passphrase) {
       b.addEventListener('click', () => { S.focus = S.focus === t.id ? null : t.id; S.pin = -1; S.lastPanel = -1; });
       const open = make('button', 'open', 'Open'); open.type = 'button';
       open.setAttribute('aria-label', `Open all notes: ${t.name}`);
-      open.addEventListener('click', () => openList(t));
+      open.addEventListener('click', () => openList({ theme: t.id }));
+      b.tabIndex = open.tabIndex = -1;
       const card = make('div', 'theme-card'); card.append(b, open); box.append(card);
-      return { t, b, card, count, fill, maxCount };
+      return { t, b, open, card, count, fill, maxCount };
     });
+    if (themeButtons.length) themeButtons[0].b.tabIndex = 0;
   }
 
-  // ---------- all notes of one theme (whatever the timeline shows) ----------
-  let listTheme = null;
-  function openList(t) {
-    listTheme = t;
-    $('list-sw').style.background = t.color;
-    $('list-filter').value = '';
+  // ---------- list of notes: one theme, one notion, or everything ----------
+  const plain = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const LIST_MAX = 200;
+  let scope = {}, searchIndex = null, indexOf = null;
+  function openList(what, query = '') {
+    if (!G) return showGate('import');
+    scope = what;
+    $('list-filter').value = query;
     renderList();
-    $('list').showModal();
+    if (!$('list').open) $('list').showModal();
     $('list-notes').scrollTop = 0;
+    $('list-filter').focus();
+  }
+  // Every word must be found; a title match counts more than a notion, a notion more than the text.
+  function search(items, query) {
+    const words = plain(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return items.map((i) => ({ i }));
+    if (indexOf !== G) {
+      searchIndex = G.notes.map((n) => ({ title: plain(n.title), tags: plain([...n.notions, n.theme, themeById.get(n.theme).name].join(' ')), body: plain(n.body || '') }));
+      indexOf = G;
+    }
+    const found = [];
+    for (const i of items) {
+      const x = searchIndex[i]; let score = 0, inBody = -1;
+      for (const w of words) {
+        const at = x.title.indexOf(w);
+        if (at === 0) score += 12; else if (at > 0) score += 8;
+        else if (x.tags.includes(w)) score += 4;
+        else { const b = x.body.indexOf(w); if (b < 0) { score = -1; break; } score += 1; if (inBody < 0) inBody = b; }
+      }
+      if (score > 0) found.push({ i, score, inBody });
+    }
+    return found.sort((a, b) => b.score - a.score);
   }
   function renderList() {
-    const all = G.notes.map((n, i) => [n, i]).filter(([n]) => n.theme === listTheme.id).reverse();
-    const q = $('list-filter').value.trim().toLowerCase();
-    const found = all.filter(([n]) => [n.title, ...n.notions].some((x) => x.toLowerCase().includes(q)));
-    $('list-title').textContent = `${listTheme.name} · ${q ? `${found.length} of ${all.length}` : all.length} ${all.length === 1 ? 'note' : 'notes'}`;
-    $('list-notes').replaceChildren(...found.map(([n, i]) => {
-      const li = make('li');
-      const b = make('button', 'note'); b.type = 'button'; b.title = 'Show on the map';
-      b.append(make('span', null, n.title), make('small', null, [n.date, ...n.notions].join(' · ')));
-      b.addEventListener('click', () => showOnMap(i));
-      li.append(b);
+    const items = [];
+    for (let i = G.notes.length - 1; i >= 0; i--) {
+      const n = G.notes[i];
+      if ((!scope.theme || n.theme === scope.theme) && (!scope.notion || n.notions.includes(scope.notion))) items.push(i);
+    }
+    const query = $('list-filter').value.trim(), found = search(items, query);
+    const th = scope.theme ? themeById.get(scope.theme) : null;
+    $('list-sw').hidden = !th; if (th) $('list-sw').style.background = th.color;
+    const name = th ? th.name : scope.notion ? `#${scope.notion}` : 'All notes';
+    $('list-title').textContent = `${name} · ${query ? `${found.length} of ${items.length}` : items.length} ${items.length === 1 ? 'note' : 'notes'}`;
+    $('list-notes').replaceChildren(...found.slice(0, LIST_MAX).map(({ i, inBody }) => {
+      const n = G.notes[i], li = make('li');
+      const dot = make('i', 'dot'); dot.style.background = themeById.get(n.theme).color; dot.style.flexShrink = '0';
+      const b = make('button', 'note'); b.type = 'button';
+      b.append(make('span', null, n.title), make('small', null, [n.date, themeById.get(n.theme).name, ...n.notions].join(' · ')));
+      if (inBody >= 0) b.append(make('small', null, `… ${n.body.slice(Math.max(0, inBody - 40), inBody + 80).replace(/\s+/g, ' ')} …`));
+      b.addEventListener('click', () => openReader(n.id));
       const ed = make('button', 'act', 'Edit'); ed.type = 'button'; ed.setAttribute('aria-label', `Edit: ${n.title}`);
       ed.addEventListener('click', () => openEditor(n.id));
-      const url = safeUrl(n.url);
-      if (url) { const a = make('a', null, 'Read ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `Read: ${n.title}`); li.append(a); }
-      li.append(ed);
+      li.append(dot, b, ed);
       return li;
     }));
-    if (!found.length) $('list-notes').append(make('li', 'hint', 'No note matches this filter.'));
+    if (!found.length) $('list-notes').append(make('li', 'more', query ? 'No note matches this search.' : 'No note here yet.'));
+    if (found.length > LIST_MAX) $('list-notes').append(make('li', 'more', `${found.length - LIST_MAX} more: type a word to narrow the list.`));
   }
-  function showOnMap(i) {
-    $('list').close();
+  $('list-filter').addEventListener('input', renderList);
+  $('list').addEventListener('keydown', (e) => {
+    const rows = [...$('list-notes').querySelectorAll('.note')], at = rows.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' && rows.length) { e.preventDefault(); rows[Math.min(rows.length - 1, at + 1)].focus(); }
+    else if (e.key === 'ArrowUp' && at >= 0) { e.preventDefault(); (at ? rows[at - 1] : $('list-filter')).focus(); }
+    else if (e.key === 'Enter' && e.target === $('list-filter') && rows.length) { e.preventDefault(); rows[0].click(); }
+  });
+  $('list-close').addEventListener('click', () => $('list').close());
+  $('search').addEventListener('click', () => openList({}));
+
+  // ---------- reader ----------
+  let reading = null, trail = [];
+  const noteAt = (id) => G.notes.findIndex((n) => n.id === id);
+  function openReader(id, back = false) {
+    if (noteAt(id) < 0) return;
+    if (!$('reader').open) trail = []; else if (!back && reading !== id) trail.push(reading);
+    reading = id;
+    renderReader();
+    if (!$('reader').open) $('reader').showModal();
+    $('rd-scroll').scrollTop = 0; $('rd-scroll').focus();
+  }
+  const chip = (text, label, fn) => { const b = make('button', 'chip-btn', text); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; };
+  const jump = (what) => { $('reader').close(); openList(what); };
+  function renderReader() {
+    const i = noteAt(reading), n = G.notes[i], th = themeById.get(n.theme);
+    $('rd-title').textContent = n.title;
+    $('rd-back').hidden = !trail.length;
+    const theme = chip(th.name, `Theme: ${th.name}`, () => jump({ theme: n.theme }));
+    const sw = make('i', 'sw'); sw.style.background = th.color; theme.prepend(sw);
+    $('rd-meta').replaceChildren(theme, make('span', null, n.date), ...n.notions.map((x) => chip(`#${x}`, `Notion: ${x}`, () => jump({ notion: x }))));
+    const url = safeUrl(n.url);
+    if (url) { const a = make('a', 'act', 'Open the original ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; $('rd-meta').append(a); }
+    const body = $('rd-body'); body.replaceChildren();
+    if (n.body) {
+      const blocks = parseMarkdown(n.body);
+      const flat = (c) => c.map((x) => x.v ?? flat(x.c)).join('');
+      if (blocks[0] && blocks[0].t === 'h' && plain(flat(blocks[0].c)).trim() === plain(n.title).trim()) blocks.shift();
+      const names = new Map();
+      G.notes.forEach((x) => names.set(x.id.split('/').pop().replace(/\.md$/i, '').toLowerCase(), x.id));
+      G.notes.forEach((x) => names.set(x.title.toLowerCase(), x.id));
+      drawBlocks(blocks, body, names);
+    } else body.append(make('p', 'hint', url ? 'The text of this note is not in this file. Use the link above to read it.' : 'This note has no text here. Press Edit to write some, or export your notes with --with-text to include theirs.'));
+    // Direct links first, then the notes that share the most notions.
+    const direct = new Set([...n.links, ...G.notes.filter((x) => x.links.includes(n.id)).map((x) => x.id)]);
+    const weight = new Map(); G.edges.forEach(([a, b, w]) => { if (a === i) weight.set(b, w); if (b === i) weight.set(a, w); });
+    const near = [...weight].map(([j, w]) => [G.notes[j], (direct.has(G.notes[j].id) ? 1000 : 0) + w]).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    $('rd-links').hidden = !near.length;
+    const row = make('div', 'tags');
+    near.forEach(([x, w]) => {
+      const same = x.notions.filter((k) => n.notions.includes(k));
+      const c = chip(x.title, `Read: ${x.title}`, () => openReader(x.id)); c.title = w >= 1000 ? 'Linked directly' : `In common: ${same.join(', ')}`;
+      const s2 = make('i', 'sw'); s2.style.background = themeById.get(x.theme).color; s2.style.flexShrink = '0'; c.prepend(s2); row.append(c);
+    });
+    $('rd-links').replaceChildren(make('h3', null, 'Connected notes'), row);
+  }
+  function drawInline(parts, host, names) {
+    parts.forEach((x) => {
+      if (x.t === 'text') return host.append(x.v);
+      if (x.t === 'code') return host.append(make('code', null, x.v));
+      if (x.t === 'wiki') {
+        const id = names.get(x.target);
+        if (!id) return host.append(x.v);
+        const b = make('button', 'wiki', x.v); b.type = 'button'; b.addEventListener('click', () => openReader(id));
+        return host.append(b);
+      }
+      let el;
+      if (x.t === 'link') {
+        const href = safeUrl(x.href);
+        el = make(href ? 'a' : 'span');
+        if (href) { el.href = href; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      } else el = make(x.t);
+      drawInline(x.c, el, names); host.append(el);
+      return undefined;
+    });
+  }
+  function drawBlocks(blocks, host, names) {
+    blocks.forEach((b) => {
+      if (b.t === 'pre') { const el = make('pre', null, b.v); el.tabIndex = 0; host.append(el); return; }
+      if (b.t === 'hr') { host.append(make('hr')); return; }
+      if (b.t === 'list') {
+        const box = make('div'); box.setAttribute('role', 'list');
+        b.items.forEach((it) => { const li = make('div', 'li'); li.setAttribute('role', 'listitem'); li.style.marginLeft = `${it.depth * 20}px`; const c = make('span'); drawInline(it.c, c, names); li.append(make('span', null, it.mark), c); box.append(li); });
+        host.append(box); return;
+      }
+      if (b.t === 'quote') { const el = make('blockquote'); if (b.title && b.title.length) { const t = make('strong'); drawInline(b.title, t, names); el.append(t); } drawBlocks(b.c, el, names); host.append(el); return; }
+      if (b.t === 'table') {
+        const wrap = make('div', 'tw'), table = make('table'); wrap.tabIndex = 0;
+        const line = (cells, tag) => { const tr = make('tr'); cells.forEach((c) => { const td = make(tag); drawInline(c, td, names); tr.append(td); }); return tr; };
+        const head = make('thead'), rows = make('tbody'); head.append(line(b.head, 'th')); b.rows.forEach((r) => rows.append(line(r, 'td')));
+        table.append(head, rows); wrap.append(table); host.append(wrap); return;
+      }
+      const el = make(b.t === 'h' ? `h${Math.min(5, b.level + 1 < 3 ? 3 : b.level + 1)}` : 'p');
+      drawInline(b.c, el, names); host.append(el);
+    });
+  }
+  $('rd-back').addEventListener('click', () => { const id = trail.pop(); if (id) openReader(id, true); });
+  $('rd-close').addEventListener('click', () => $('reader').close());
+  $('rd-edit').addEventListener('click', () => openEditor(reading));
+  $('rd-map').addEventListener('click', () => {
+    const i = noteAt(reading);
+    $('reader').close(); if ($('list').open) $('list').close();
     resetView();
     S.focus = null; S.pin = i; S.shown = G.notes.length; S.born = []; S.lastPanel = -1;
-    canvas.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
-  }
+    // turn the brain so that the note faces you
+    S.ang = -Math.atan2(nodes[i][0], -nodes[i][2]) ;
+    document.querySelector('.stage').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  ['list', 'reader'].forEach((d) => $(d).addEventListener('click', (e) => { if (e.target === $(d)) $(d).close(); }));
+
   // ---------- add, edit, delete, export one note ----------
   // Changes live in this page's memory until the knowledge is exported: nothing is written silently.
   let ed = null; // { id, note, links, start }
@@ -750,8 +1070,10 @@ async function decryptJson(env, passphrase) {
     renderLinks();
     ed.start = formState();
     if (!$('editor').open) $('editor').showModal();
+    handSize = false; setFull(false);
     $('ed-form').scrollTop = 0;
-    $('ed-title').focus();
+    (note ? $('ed-body') : $('ed-title')).focus();
+    if (note) { $('ed-body').setSelectionRange(0, 0); $('ed-body').scrollTop = 0; }
   }
   function renderLinks() {
     const titles = new Map((bundle ? bundle.notes : []).map((n) => [n.id, n.title]));
@@ -786,7 +1108,7 @@ async function decryptJson(env, passphrase) {
 
   function commit(next, message, pinId) {
     const first = !G;
-    past.push(bundle); if (past.length > 20) past.shift();
+    past.push({ bundle, dirty }); if (past.length > 20) past.shift();
     refresh(next, pinId);
     if (first) hideGate();
     setDirty(true); toast(message, true);
@@ -797,8 +1119,35 @@ async function decryptJson(env, passphrase) {
     S.shown = G.notes.length; S.born = []; S.playing = !reduceMotion; setPlayLabel();
     if (pinId) resetView();
     S.pin = pinId ? G.notes.findIndex((n) => n.id === pinId) : -1;
-    if ($('list').open) { if (themeById.has(listTheme.id)) { listTheme = themeById.get(listTheme.id); renderList(); } else $('list').close(); }
+    if ($('list').open) { if (scope.theme && !themeById.has(scope.theme)) $('list').close(); else renderList(); }
+    trail = trail.filter((x) => noteAt(x) >= 0);
+    if ($('reader').open) { if (noteAt(reading) >= 0) renderReader(); else $('reader').close(); }
   }
+  // The text area follows its content, up to half the window; a size chosen by hand is kept.
+  let handSize = false;
+  function fitText() {
+    const el = $('ed-body');
+    if (handSize || $('editor').classList.contains('full')) return;
+    const top = $('ed-form').scrollTop;
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(170, Math.min(window.innerHeight * 0.5, el.scrollHeight + 4))}px`;
+    $('ed-form').scrollTop = top;
+  }
+  function setFull(v) {
+    $('editor').classList.toggle('full', v);
+    $('ed-full').textContent = v ? 'Reduce' : 'Expand'; $('ed-full').setAttribute('aria-pressed', String(v));
+    if (v) $('ed-body').style.height = ''; else fitText();
+  }
+  let sizeAtPress = 0;
+  $('ed-body').addEventListener('input', fitText);
+  $('ed-body').addEventListener('pointerdown', () => { sizeAtPress = $('ed-body').offsetHeight; });
+  $('ed-body').addEventListener('pointerup', () => { if (sizeAtPress && Math.abs($('ed-body').offsetHeight - sizeAtPress) > 3) handSize = true; });
+  $('ed-full').addEventListener('click', () => { setFull(!$('editor').classList.contains('full')); $('ed-body').focus(); });
+  $('editor').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('ed-form').requestSubmit(); }
+    if (e.key === 'Escape' && $('editor').classList.contains('full')) { e.preventDefault(); setFull(false); }
+  });
+
   $('ed-form').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!addTypedLink()) { $('ed-err').textContent = `No note is called “${$('ed-link').value.trim()}”. Clear the link field or pick a title from the list.`; return; }
@@ -829,38 +1178,64 @@ async function decryptJson(env, passphrase) {
     $('ed-err').textContent = ed.note.body ? '' : `${f.name} holds no text: do not replace your original file with it.`;
   });
   $('new-note').addEventListener('click', () => openEditor(null, S.focus || ''));
-  $('list-new').addEventListener('click', () => openEditor(null, listTheme.id));
+  $('list-new').addEventListener('click', () => { openEditor(null, scope.theme || ''); if (scope.notion) { $('ed-notions').value = scope.notion; ed.start = formState(); } });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || gateMode || document.querySelector('dialog[open]') || document.body.classList.contains('embed')) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range') return;
+    if (e.key === '/') { e.preventDefault(); openList({}); }
+    else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openEditor(null, S.focus || ''); }
+    else if (e.key === '+' || e.key === '=') zoomAt(1.5);
+    else if (e.key === '-') zoomAt(1 / 1.5);
+    else if (e.key === '0') resetView();
+  });
+
+  function exported() { past.forEach((x) => { x.dirty = true; }); setDirty(false); }
   function setDirty(v) { dirty = v; $('unsaved').hidden = !v; }
   window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   let toastTimer = 0;
   function toast(text, undo) {
     $('toast-text').textContent = text; $('toast-undo').hidden = !undo; $('toast').hidden = false;
-    ($('list').open ? $('list') : document.body).append($('toast')); // stay reachable above the open list
+    hostToast();
     clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 12000);
   }
-  $('list').addEventListener('close', () => document.body.append($('toast')));
+  // An open dialog makes the rest of the page inert: keep the message inside the top one.
+  function hostToast() { ($('reader').open ? $('reader') : $('list').open ? $('list') : document.body).append($('toast')); }
+  ['list', 'reader', 'editor'].forEach((d) => $(d).addEventListener('close', hostToast));
   function hideToast() { $('toast').hidden = true; }
   $('toast-undo').addEventListener('click', () => {
     if (!past.length) return;
     const prev = past.pop();
-    if (prev) refresh(prev); else refresh({ ...bundle, notes: [] });
-    setDirty(true); toast('Undone', past.length > 0);
+    refresh(prev.bundle || { ...bundle, notes: [] });
+    setDirty(prev.dirty); toast('Undone', past.length > 0);
   });
 
   $('list-filter').addEventListener('input', renderList);
   $('list-close').addEventListener('click', () => $('list').close());
   $('list').addEventListener('click', (e) => { if (e.target === $('list')) $('list').close(); });
 
+  // One Tab stop for the whole list; arrow keys move inside it.
+  $('themes').addEventListener('keydown', (e) => {
+    const row = themeButtons.findIndex((x) => x.b === e.target || x.open === e.target);
+    if (row < 0) return;
+    const col = themeButtons[row].open === e.target ? 'open' : 'b', last = themeButtons.length - 1;
+    const to = { ArrowDown: [Math.min(last, row + 1), col], ArrowUp: [Math.max(0, row - 1), col], ArrowRight: [row, 'open'], ArrowLeft: [row, 'b'], Home: [0, col], End: [last, col] }[e.key];
+    if (!to) return;
+    e.preventDefault();
+    themeButtons[to[0]][to[1]].focus();
+  });
+  $('themes').addEventListener('focusin', (e) => themeButtons.forEach((x) => { x.b.tabIndex = x.b === e.target ? 0 : -1; x.open.tabIndex = x.open === e.target ? 0 : -1; }));
+  const fold = (v) => { document.querySelector('.left').classList.toggle('folded', v); $('fold').textContent = v ? 'Show' : 'Hide'; $('fold').setAttribute('aria-expanded', String(!v)); };
+  $('fold').addEventListener('click', () => fold($('fold').getAttribute('aria-expanded') === 'true'));
+  if (window.matchMedia('(max-width:640px)').matches) fold(true);
+
   function updatePanels() {
     if (!G || S.lastPanel === S.shown + (S.focus ? '|' + S.focus : '')) return;
     S.lastPanel = S.shown + (S.focus ? '|' + S.focus : '');
     const vis = G.notes.slice(0, S.shown);
     const links = G.edges.filter((e) => e[1] < S.shown).length;
-    $('st-notes').textContent = S.shown; $('st-links').textContent = links;
     $('ov-nodes').textContent = `nodes ${S.shown}`; $('ov-links').textContent = `links ${links}`;
     $('ov-focus').textContent = `focus · ${S.focus ? themeById.get(S.focus).name : 'all'}`;
-    $('st-date').textContent = vis.length ? vis[vis.length - 1].date : '—';
     $('timeline').value = S.shown;
     $('tl-label').textContent = vis.length ? `${vis[0].date} → ${vis[vis.length - 1].date}` : '—';
     themeButtons.forEach(({ t, b, card, count, fill, maxCount }) => {
@@ -870,21 +1245,24 @@ async function decryptJson(env, passphrase) {
       card.style.borderColor = S.focus === t.id ? t.color : '';
     });
     const j = $('journal'); j.replaceChildren();
-    vis.slice(-6).reverse().forEach((n) => {
-      const row = make('div', 'entry');
+    vis.slice(-8).reverse().forEach((n) => {
+      const row = make('button', 'jrow'); row.type = 'button'; row.title = n.title;
       const dot = make('i', 'dot'); dot.style.background = themeById.get(n.theme).color;
-      const body = make('div'); const name = make('div', 't', n.title); name.title = n.title; body.append(name, make('small', null, n.notions.join(' · ')));
+      const body = make('span'); body.append(make('span', 't', n.title), make('small', null, n.notions.join(' · ')));
       row.append(make('time', null, n.date), dot, body);
+      row.addEventListener('click', () => openReader(n.id));
       j.append(row);
     });
     const cnt = new Map(); vis.forEach((n) => n.notions.forEach((t) => cnt.set(t, (cnt.get(t) || 0) + 1)));
     const top = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
     const nb = $('notions'); nb.replaceChildren();
     top.forEach(([name, c]) => {
-      const item = make('div');
-      const row = make('div', 'row'); row.append(make('span', null, name), make('span', 'count', String(c)));
+      const item = make('button', 'nrow'); item.type = 'button'; item.setAttribute('aria-label', `${name}: list its ${c} notes`);
+      const row = make('span', 'row'); row.append(make('span', null, name), make('span', 'count', String(c)));
       const bar = make('span', 'bar'); const fill = make('i'); fill.style.width = `${Math.round((c / top[0][1]) * 100)}%`; bar.append(fill);
-      item.append(row, bar); nb.append(item);
+      item.append(row, bar);
+      item.addEventListener('click', () => openList({ notion: name }));
+      nb.append(item);
     });
   }
 
@@ -968,6 +1346,11 @@ async function decryptJson(env, passphrase) {
   const release = (e) => { touches.delete(e.pointerId); pinch = null; if (!touches.size) S.drag = false; };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('keydown', (e) => {
+    const turn = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key];
+    if (turn) { e.preventDefault(); S.ang += turn[0]; S.tilt = Math.max(-1.2, Math.min(1.2, S.tilt + turn[1])); }
+    else if (e.key === 'Enter') { e.preventDefault(); openList({}); }
+  });
   // Safari ignores touch-action for pinches that start on the canvas.
   canvas.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   setView(1, 0, 0);
@@ -977,21 +1360,32 @@ async function decryptJson(env, passphrase) {
     const n = G && S.hover >= 0 ? G.notes[S.hover] : null;
     S.pin = -1;
     if (!n) return;
-    if (safeUrl(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
-    else if (!document.body.classList.contains('embed')) openEditor(n.id);
+    if (!document.body.classList.contains('embed')) openReader(n.id);
+    else if (safeUrl(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
   });
 
   // ---------- drawing ----------
   const g = canvas.getContext('2d');
   const MONO = '"JetBrains Mono", ui-monospace, monospace';
+  // A soft halo per colour, drawn once: much cheaper than a canvas shadow on every node.
+  const halos = new Map();
+  function halo(color) {
+    if (!halos.has(color)) {
+      const c = document.createElement('canvas'); c.width = c.height = 64;
+      const x = c.getContext('2d'), grad = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, `${color}b0`); grad.addColorStop(0.35, `${color}50`); grad.addColorStop(1, `${color}00`);
+      x.fillStyle = grad; x.fillRect(0, 0, 64, 64); halos.set(color, c);
+    }
+    return halos.get(color);
+  }
   function frame(ts) {
     requestAnimationFrame(frame);
     const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
-    if (!W || !H) return;
+    if (!W || !H || document.querySelector('dialog[open]')) return; // nothing to animate behind an open note
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const t = ts / 1000, N = G ? G.notes.length : 0;
-    if (!reduceMotion && !S.drag && S.zoom === 1) S.ang += 0.0022; // still while you look closely
+    if (!reduceMotion && !S.drag && S.zoom === 1 && (S.playing || !G)) S.ang += 0.0022; // still while you look closely
 
     if (G && S.playing) {
       const step = Math.max(40, Math.min(220, 6000 / N));
@@ -1024,7 +1418,9 @@ async function decryptJson(env, passphrase) {
 
     // brain mesh + particles
     g.strokeStyle = '#a98cff'; g.lineWidth = 0.6;
-    for (const [a, b] of mesh) { const A = P(a), B = P(b); g.globalAlpha = 0.12 * depth(A[2]); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); }
+    const near = [[], [], [], []]; // one stroke per depth level instead of one per line
+    for (const [a, b] of mesh) { const A = P(a); near[Math.min(3, Math.floor(depth(A[2]) * 4))].push(A, P(b)); }
+    near.forEach((pts, i) => { g.globalAlpha = 0.03 * (i + 0.5); g.beginPath(); for (let k = 0; k < pts.length; k += 2) { g.moveTo(pts[k][0], pts[k][1]); g.lineTo(pts[k + 1][0], pts[k + 1][1]); } g.stroke(); });
     g.fillStyle = '#c4b2ff';
     for (const p of parts) { const q = P(p); g.globalAlpha = 0.55 * depth(q[2]); g.fillRect(q[0], q[1], 1.3 * q[3], 1.3 * q[3]); }
 
@@ -1048,29 +1444,32 @@ async function decryptJson(env, passphrase) {
       else if (focus) al = (ti === focus || tj === focus) ? 0.6 : 0.04;
       const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
       if (Z > 1 && hov < 0 && !focus) al /= Math.min(2, Math.sqrt(Z)); // fewer crossing lines up close
-      g.globalAlpha = al * Math.min(1, (t - (S.born[j] ?? -9)) * 1.5);
-      g.strokeStyle = themeById.get(ti).color;
+      al *= Math.min(1, Math.max(0, t - (S.born[j] ?? -9)) * 1.5);
+      if (al < 0.01) continue;
+      g.globalAlpha = al; g.strokeStyle = themeById.get(ti).color;
       g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx + (mx - cx) * 0.35, my + (my - cy) * 0.35, B[0], B[1]); g.stroke();
     }
 
     // nodes
     const base = N > 300 ? 1.6 : 2.6, grow = Math.min(2, Math.sqrt(Z)), seen = (q) => q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H;
-    g.font = `11px ${MONO}`;
+    g.font = `12px ${MONO}`;
     const labels = [];
     for (let i = 0; i < pr.length; i++) {
       const q = pr[i], n = G.notes[i], col = themeById.get(n.theme).color, age = t - (S.born[i] ?? -9);
       const dim = (focus && n.theme !== focus) || (hov >= 0 && i !== hov && !neighbors[hov].has(i));
       if (age < 0.9) { g.globalAlpha = 0.7 * (1 - age / 0.9); g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, by); g.lineTo(q[0], q[1]); g.stroke(); }
       if (age < 1.6) { g.globalAlpha = 1 - age / 1.6; g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.arc(q[0], q[1], 4 + age * 22, 0, Math.PI * 2); g.stroke(); }
-      g.globalAlpha = dim ? 0.2 : depth(q[2]) * 0.5 + 0.5; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = dim ? 0 : 14;
-      g.beginPath(); g.arc(q[0], q[1], (base + 2.2 * q[3]) * grow * (i === hov ? 1.6 : 1), 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+      g.globalAlpha = dim ? 0.2 : depth(q[2]) * 0.5 + 0.5; g.fillStyle = col;
+      const rad = (base + 2.2 * q[3]) * grow * (i === hov ? 1.6 : 1);
+      if (!dim) g.drawImage(halo(col), q[0] - rad * 3.2, q[1] - rad * 3.2, rad * 6.4, rad * 6.4);
+      g.beginPath(); g.arc(q[0], q[1], rad, 0, Math.PI * 2); g.fill();
       const label = i === hov || (focus && n.theme === focus && N <= 300) || (age < 2.6 && N <= 300) || (Z >= 1.6 && seen(q));
       if (!dim && label) labels.push([i === hov ? 99 : Math.max(-3, 3 - age) + depth(q[2]) * 2, i]);
     }
 
     // labels: most important first, skipped when they would cover one already drawn
     // The first boxes are the texts and buttons that sit on top of the map.
-    const placed = [[0, 0, 230, 58], [W - 110, 0, W, 72], [0, H - 88, 160, H - 34]], fit = Math.max(16, Math.floor((W * 0.55) / 6.8));
+    const placed = [[0, 0, 230, 58], [W - 110, 0, W, 72], [0, H - 88, 160, H - 34]], fit = Math.max(16, Math.floor((W * 0.55) / 7.3));
     let drawn = 0;
     g.globalAlpha = 1; g.fillStyle = '#ece8ff';
     labels.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
@@ -1089,10 +1488,10 @@ async function decryptJson(env, passphrase) {
       const tx = Math.min(q[0] + 14, W - 250), ty = Math.max(Math.min(q[1] + 12, H - 80), 10);
       g.globalAlpha = 0.94; g.fillStyle = '#120e20'; g.strokeStyle = th.color; g.lineWidth = 1;
       g.beginPath(); g.rect(tx, ty, 236, 76); g.fill(); g.stroke(); g.globalAlpha = 1;
-      g.font = `700 12px ${MONO}`; g.fillStyle = '#ece8ff'; g.fillText(n.title.slice(0, 30), tx + 10, ty + 20);
-      g.font = `11px ${MONO}`; g.fillStyle = th.color; g.fillText(`${th.name} · ${n.date}`, tx + 10, ty + 36);
-      g.fillStyle = '#a49dc4'; g.fillText(n.notions.join(' · ').slice(0, 34), tx + 10, ty + 52);
-      g.fillStyle = '#b69cff'; g.fillText(n.url ? 'click to read ↗' : 'click to open', tx + 10, ty + 68);
+      g.font = `700 12px ${MONO}`; g.fillStyle = '#ece8ff'; g.fillText(n.title.length > 29 ? `${n.title.slice(0, 28)}…` : n.title, tx + 10, ty + 20);
+      g.font = `12px ${MONO}`; g.fillStyle = th.color; g.fillText(`${th.name} · ${n.date}`, tx + 10, ty + 36);
+      g.fillStyle = '#a49dc4'; g.fillText(n.notions.join(' · ').slice(0, 30), tx + 10, ty + 52);
+      g.fillStyle = '#b69cff'; g.fillText('click to read', tx + 10, ty + 68);
     }
 
     // HUD bars

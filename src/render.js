@@ -15,14 +15,14 @@ export const safeJson = (data) => JSON.stringify(data)
 
 const sha256 = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 
-// The browser gets the same graph and crypto code the CLI uses, as plain script.
+// The browser gets the same graph, crypto and markdown code the CLI uses, as plain script.
 const asScript = (src) => src.replace(/^export \{[^}]*\};?\s*$/m, '').replace(/^import .*$/gm, '');
 
 /**
  * @param {object|null} embedded  a knowledge bundle, an encrypted envelope, or null for an empty viewer
  */
 export function renderViewer(embedded = null, { title = 'Noteseed' } = {}) {
-  const lib = `${asScript(read('./graph.js'))}\n${asScript(read('./crypto.js'))}`;
+  const lib = `${asScript(read('./graph.js'))}\n${asScript(read('./crypto.js'))}\n${asScript(read('./markdown.js'))}`;
   let html = read('../template/index.html')
     .replace(/__NOTESEED_TITLE__/g, () => escapeHtml(title))
     .replace('/*__NOTESEED_LIB__*/', () => lib)

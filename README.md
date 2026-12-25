@@ -13,6 +13,7 @@ notes that share an idea are linked, and the brain grows note by note in the ord
   Content-Security-Policy: it cannot load or send anything.
 - **Browse by theme.** Isolate a theme on the map, or open the full list of its notes, filter it, and
   click a note to find it on the map.
+- **Search and read.** Press `/` to search titles, notions and text, then read the note and follow its links.
 - **Explore.** Zoom with the wheel, a pinch or the buttons, drag to turn the brain, Shift + drag to move it.
   Titles appear as you get closer.
 - **Edit in the page.** Add, change, delete and undo; export one note as markdown, or everything.
@@ -69,17 +70,19 @@ Forward a port through [[Reverse proxy]] ...
 Options: `--with-text` (also store the text of the notes, to read and edit them in the viewer), `--title`, `--base-url <url>` (makes nodes clickable, linking to `<url>/<note path>.html`),
 `--ext`, `--no-git`, `--passphrase-file`. Run `noteseed --help` for details.
 
-In the viewer you can also **import** a file (button or drag and drop) and **export** the loaded
+In the viewer you can also **open a file** (button or drag and drop) and **export** the loaded
 knowledge, encrypted or not.
+
+**Keyboard:** `/` search · `N` new note · `+` `−` `0` zoom · arrow keys turn the map when it has focus ·
+`Ctrl`+`Enter` saves the note you are editing.
 
 ### Editing notes in the viewer
 
-**New note**, or **Open** a theme then **Edit** a note (clicking a node without an address opens it too).
-You can change its title, theme, date, notions, text, links and address, delete it, or **export it as a
+Press **New note**, or open a note and press **Edit**; **Expand** gives the text the whole window. You can change its title, theme, date, notions, text, links and address, delete it, or **export it as a
 `.md` file** that `noteseed export` reads back.
 
 - **Changes stay in the page's memory until you export the knowledge.** The page says "not exported yet"
-  and the browser warns you before closing. Next time, import the exported file.
+  and the browser warns you before closing. Next time, open the exported file.
 - **Your markdown files are never modified.** To combine a new scan with notes edited in the page, put the
   edited file last: `noteseed merge scan.noteseed edited.noteseed -o all.noteseed`. A note deleted in the
   page comes back if its markdown file is still in the folder.
@@ -108,6 +111,7 @@ Add `?embed` to the URL to show the brain alone, e.g. as a landing-page hero in 
   Titles and notions are still sensitive: encrypt if they are.
 - **Imported files are untrusted:** unknown fields are dropped, sizes are capped, URLs must be
   `http(s)` or relative, and everything is rendered as text (no HTML injection).
+  Notes are shown with a small built-in markdown reader: HTML tags inside a note are dropped, never run.
 - **The viewer** runs under a hash-based Content-Security-Policy (`default-src 'none'`, no network),
   sends no referrer and loads no external fonts or scripts.
 - Output files are written with `0600` permissions.
