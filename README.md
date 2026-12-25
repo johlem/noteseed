@@ -17,7 +17,7 @@ notes that share an idea are linked, and the brain grows note by note in the ord
 - **Explore.** Zoom with the wheel, a pinch or the buttons, drag to turn the brain, Shift + drag to move it.
   Titles appear as you get closer.
 - **Edit in the page.** Add, change, delete and undo; export one note as markdown, or everything.
-- **No dependencies.** Node 18+ and nothing else.
+- **No dependencies.** Node 20+ and nothing else.
 
 ## Quick start
 

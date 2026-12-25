@@ -1,4 +1,4 @@
-// Shared by the CLI (Node 18+) and the viewer page: WebCrypto only, no imports.
+// Shared by the CLI (Node 20+) and the viewer page: WebCrypto only, no imports.
 //
 // Encrypted file = JSON envelope:
 //   AES-256-GCM, key from the passphrase with PBKDF2-SHA-256 (600 000 iterations),
@@ -12,7 +12,7 @@ const MAX_ITERATIONS = 5000000;
 
 const subtle = () => {
   const c = globalThis.crypto;
-  if (!c || !c.subtle) throw new Error('WebCrypto is not available (needs Node 18+ or a modern browser over https/file)');
+  if (!c || !c.subtle) throw new Error('WebCrypto is not available (needs Node 20+ or a modern browser over https/file)');
   return c.subtle;
 };
 
