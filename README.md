@@ -116,9 +116,11 @@ Add `?embed` to the URL to show the brain alone, e.g. as a landing-page hero in 
   sends no referrer and loads no external fonts or scripts.
 - Output files are written with `0600` permissions.
 
-Found a problem? Please open a private security advisory on GitHub rather than a public issue.
+Found a problem? Please report it privately: see [SECURITY.md](SECURITY.md).
 
 ## Development
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```sh
 npm test        # node:test, no dependencies
