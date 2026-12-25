@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parseFrontmatter } from './frontmatter.js';
-import { FORMAT, validateBundle } from './graph.js';
+import { FORMAT, validateBundle, wikiTargets } from './graph.js';
 
 const SKIP_DIRS = new Set(['node_modules']);
 
@@ -47,7 +47,7 @@ const validDate = (s) => {
   return Number.isNaN(d.getTime()) ? null : d;
 };
 
-export function scanFolder(root, { useGit = true, title, baseUrl = '', ext = '.html' } = {}) {
+export function scanFolder(root, { useGit = true, title, baseUrl = '', ext = '.html', withText = false } = {}) {
   const absRoot = path.resolve(root);
   if (!fs.existsSync(absRoot) || !fs.statSync(absRoot).isDirectory()) throw new Error(`Not a folder: ${root}`);
   const gitDates = useGit ? gitAddedDates(absRoot) : new Map();
@@ -60,7 +60,7 @@ export function scanFolder(root, { useGit = true, title, baseUrl = '', ext = '.h
     const heading = body.match(/^#\s+(.+)$/m);
     const firstDir = rel.includes('/') ? rel.split('/')[0] : null;
     const date = validDate(data.date) || validDate(gitDates.get(file)) || fs.statSync(file).mtime;
-    const links = [...body.matchAll(/\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g)].map((m) => m[1].trim().toLowerCase());
+    const links = wikiTargets(body);
     return {
       id: rel,
       stem: stem.toLowerCase(),
@@ -69,7 +69,8 @@ export function scanFolder(root, { useGit = true, title, baseUrl = '', ext = '.h
       notions: [...new Set([...listOf(data.notions), ...listOf(data.tags)])],
       rawLinks: links,
       date: date.toISOString(),
-      url: base ? base + rel.replace(/\.md$/i, ext).split('/').map(encodeURIComponent).join('/') : '',
+      ...(withText ? { body: body.trim() } : {}),
+      url: typeof data.url === 'string' && data.url ? data.url : base ? base + rel.replace(/\.md$/i, ext).split('/').map(encodeURIComponent).join('/') : '',
     };
   });
 

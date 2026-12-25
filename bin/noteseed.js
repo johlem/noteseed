@@ -29,6 +29,8 @@ Options:
   --title <text>           Title (default: folder name)
   --base-url <url>         Make nodes clickable: <url>/<note path with --ext>
   --ext <ext>              Extension for note links (default: .html)
+  --with-text              Also store the text of the notes, to read and edit them
+                           in the viewer (export, build; consider --encrypt)
   --no-git                 Do not read note dates from git history
   --passphrase-file <f>    Read the passphrase from a file (first line)
   -h, --help               Show this help
@@ -36,7 +38,7 @@ Options:
 Passphrase: from NOTESEED_PASSPHRASE, --passphrase-file, or typed at the prompt.
 It is never accepted as a command-line argument (it would leak into shell history).
 
-Note frontmatter (all optional): title, theme, notions (or tags), date
+Note frontmatter (all optional): title, theme, notions (or tags), date, url
 Notes sharing a notion, or linked with [[wiki-links]], are connected.
 `;
 
@@ -53,6 +55,7 @@ function parseArgs(argv) {
       opts[name] = v;
     } else if (a === '-h' || a === '--help') opts.help = true;
     else if (a === '--encrypt') opts.encrypt = true;
+    else if (a === '--with-text') opts.withText = true;
     else if (a === '--no-git') opts.git = false;
     else if (a === '--passphrase' || a.startsWith('--passphrase=')) {
       throw new Error('Passphrases are not accepted as arguments: use NOTESEED_PASSPHRASE, --passphrase-file or the prompt');
@@ -130,7 +133,7 @@ async function main() {
   const [cmd, ...args] = opts.positional;
   if (opts.help || !cmd) return process.stdout.write(HELP);
 
-  const scan = (folder) => scanFolder(folder, { useGit: opts.git, title: opts.title, baseUrl: opts.baseUrl, ext: opts.ext });
+  const scan = (folder) => scanFolder(folder, { useGit: opts.git, title: opts.title, baseUrl: opts.baseUrl, ext: opts.ext, withText: opts.withText });
 
   switch (cmd) {
     case 'export': {

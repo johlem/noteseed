@@ -8,6 +8,9 @@
 
 const unquote = (s) => {
   const t = s.trim();
+  if (t.length > 1 && t.startsWith('"') && t.endsWith('"')) {
+    try { return String(JSON.parse(t)); } catch { /* not JSON-style escapes: just drop the quotes */ }
+  }
   if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
     return t.slice(1, -1);
   }

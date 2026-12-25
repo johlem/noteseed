@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "demo": "node bin/noteseed.js build examples/notes -o docs/demo.html --title \"Noteseed demo\""
+    "demo": "node bin/noteseed.js build examples/notes -o docs/demo.html --with-text --title \"Noteseed demo\""
   },
   "engines": {
     "node": ">=18"

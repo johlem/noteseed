@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFrontmatter } from '../src/frontmatter.js';
-import { validateBundle, buildGraph, mergeBundles, FORMAT } from '../src/graph.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { validateBundle, buildGraph, mergeBundles, saveNote, deleteNote, noteToMarkdown, FORMAT } from '../src/graph.js';
 import { encryptJson, decryptJson, isEncrypted } from '../src/crypto.js';
 import { safeJson, renderViewer } from '../src/render.js';
 import { scanFolder } from '../src/scan.js';
@@ -76,4 +79,46 @@ test('scan: example notes resolve wiki-links to ids', () => {
   const nc = b.notes.find((n) => n.title === 'netcat');
   assert.deepEqual(nc.links, ['network/tcpdump.md']);
   assert.equal(nc.theme, 'network');
+});
+
+test('edit: add, update and delete a note', () => {
+  const start = validateBundle(bundle([{ id: 'Net/DNS.md', title: 'DNS', theme: 'net', links: [] }]));
+  const add = saveNote(start, { title: 'Été à l’école', theme: 'Net', notions: ['A'], date: '2026-05-01', body: 'See [[dns]]' });
+  assert.equal(add.id, 'net/ete-a-l-ecole.md');
+  assert.deepEqual(add.bundle.notes[1].links, ['Net/DNS.md']);
+  assert.equal(buildGraph(add.bundle).edges.length, 1);
+  const twin = saveNote(add.bundle, { title: 'Été à l’école', theme: 'net' });
+  assert.equal(twin.id, 'net/ete-a-l-ecole-2.md');
+  const upd = saveNote(add.bundle, { ...add.bundle.notes[1], title: 'School' });
+  assert.equal(upd.id, add.id);
+  assert.equal(upd.bundle.notes.length, 2);
+  assert.equal(upd.bundle.notes[1].title, 'School');
+  const del = deleteNote(upd.bundle, 'Net/DNS.md');
+  assert.deepEqual(del.notes.map((n) => [n.title, n.links]), [['School', []]]);
+  assert.equal(start.notes.length, 1, 'the original bundle is untouched');
+  assert.throws(() => saveNote(start, { title: '  ' }), /needs a title/);
+  assert.throws(() => saveNote(start, { id: 'gone', title: 'x' }), /no longer exists/);
+  assert.equal(buildGraph(deleteNote(start, 'Net/DNS.md')).notes.length, 0);
+});
+
+test('markdown: an exported note reads back the same', () => {
+  const b = validateBundle(bundle([
+    { id: 'net/a.md', title: 'He said "yes": #1, [ok] \\ é', theme: 'net', notions: ['a, b', 'c#', 'plain'], date: '2026-02-03', url: 'https://example.org/a', body: '# A\n\n---\ntitle: no\n---\nSee [[B]]\n\tcode', links: ['net/b.md', 'net/c.md'] },
+    { id: 'net/b.md', title: 'B', theme: 'net', date: '2026-01-01' },
+    { id: 'net/c.md', title: 'C', theme: 'net', date: '2026-01-02' },
+  ]));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noteseed-'));
+  for (const n of b.notes) { const f = noteToMarkdown(b, n.id); fs.writeFileSync(path.join(dir, f.name), f.text); }
+  const back = scanFolder(dir, { useGit: false, withText: true }).notes.find((n) => n.id === 'a.md');
+  const a = b.notes[0];
+  for (const k of ['title', 'theme', 'notions', 'date', 'url']) assert.deepEqual(back[k], a[k], k);
+  assert.deepEqual(back.links, ['b.md', 'c.md']);
+  assert.equal(back.body, `${a.body}\n\nRelated: [[C]]`);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('text: stored only on request', () => {
+  const dir = new URL('../examples/notes', import.meta.url).pathname;
+  assert.ok(scanFolder(dir, { useGit: false }).notes.every((n) => !('body' in n)));
+  assert.ok(scanFolder(dir, { useGit: false, withText: true }).notes.every((n) => n.body));
 });

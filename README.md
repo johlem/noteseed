@@ -13,6 +13,7 @@ notes that share an idea are linked, and the brain grows note by note in the ord
   Content-Security-Policy: it cannot load or send anything.
 - **Browse by theme.** Isolate a theme on the map, or open the full list of its notes, filter it, and
   click a note to find it on the map.
+- **Edit in the page.** Add, change, delete and undo; export one note as markdown, or everything.
 - **No dependencies.** Node 18+ and nothing else.
 
 ## Quick start
@@ -33,6 +34,7 @@ title: SSH tunnels
 theme: network                 # default: first folder name
 notions: [ssh, encryption, ports]   # or: tags
 date: 2026-10-12               # default: first git commit of the file, then file date
+url: https://example.org/ssh   # optional: where to read the note
 ---
 
 # SSH tunnels
@@ -62,11 +64,25 @@ Forward a port through [[Reverse proxy]] ...
 | `noteseed build <notes> -o page.html [--encrypt]` | Shortcut: export + viewer in one step |
 | `noteseed stats k.noteseed` | Count notes, links and themes |
 
-Options: `--title`, `--base-url <url>` (makes nodes clickable, linking to `<url>/<note path>.html`),
+Options: `--with-text` (also store the text of the notes, to read and edit them in the viewer), `--title`, `--base-url <url>` (makes nodes clickable, linking to `<url>/<note path>.html`),
 `--ext`, `--no-git`, `--passphrase-file`. Run `noteseed --help` for details.
 
 In the viewer you can also **import** a file (button or drag and drop) and **export** the loaded
 knowledge, encrypted or not.
+
+### Editing notes in the viewer
+
+**New note**, or **Open** a theme then **Edit** a note (clicking a node without an address opens it too).
+You can change its title, theme, date, notions, text, links and address, delete it, or **export it as a
+`.md` file** that `noteseed export` reads back.
+
+- **Changes stay in the page's memory until you export the knowledge.** The page says "not exported yet"
+  and the browser warns you before closing. Next time, import the exported file.
+- **Your markdown files are never modified.** To combine a new scan with notes edited in the page, put the
+  edited file last: `noteseed merge scan.noteseed edited.noteseed -o all.noteseed`. A note deleted in the
+  page comes back if its markdown file is still in the folder.
+- Without `--with-text`, the text of scanned notes is not in the file. Don't replace an original with the
+  `.md` exported from such a note: it would be empty.
 
 ### Publishing a protected page
 
@@ -85,7 +101,8 @@ Add `?embed` to the URL to show the brain alone, e.g. as a landing-page hero in 
 - **Passphrases** are read from `NOTESEED_PASSPHRASE`, `--passphrase-file` or a hidden prompt —
   never from a command-line argument, which would end up in shell history. There is no recovery:
   lose the passphrase, lose the file.
-- **What is stored:** titles, themes, notions, dates, links and optional URLs — not the body of your notes.
+- **What is stored:** titles, themes, notions, dates, links and optional URLs. The text
+  of a note is stored only if you scan with `--with-text` or write it in the viewer.
   Titles and notions are still sensitive: encrypt if they are.
 - **Imported files are untrusted:** unknown fields are dropped, sizes are capped, URLs must be
   `http(s)` or relative, and everything is rendered as text (no HTML injection).

@@ -52,7 +52,23 @@ dialog::backdrop{background:rgba(10,8,18,.78)}
 .note{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 4px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .note:hover{color:#d9ccff}
 .note small{color:var(--dim);font-size:11px}
-#list-notes a{color:var(--accent);flex-shrink:0;padding:14px 4px}
+#list-notes a,.act{color:var(--accent);flex-shrink:0;padding:14px 4px}
+.act{background:transparent;border:0;font:inherit;cursor:pointer;min-width:44px}
+#list-notes a:hover,.act:hover{color:#d9ccff}
+#editor{width:min(720px,calc(100vw - 28px));max-height:min(92vh,900px)}
+#ed-form{display:flex;flex-direction:column;gap:12px;padding:4px 18px 18px;overflow-y:auto}
+#ed-form label,.lk{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;min-width:0}
+#ed-form input,#ed-form textarea{width:100%;background:#0a0812;border:1px solid rgba(182,156,255,.3);border-radius:6px;color:var(--text);padding:10px;font:inherit;font-size:13px;min-height:44px;color-scheme:dark}
+#ed-form textarea{min-height:170px;resize:vertical}
+#ed-form input:focus,#ed-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px solid rgba(182,156,255,.25);border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:12px;padding:0 10px;min-height:36px;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.tag:hover{border-color:var(--err);color:var(--err)}
+.btn.danger{border-color:rgba(252,165,165,.45);color:var(--err)}
+.push{margin-left:auto}
+#unsaved .dot{background:#fdba74}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);background:#1a1529;border:1px solid rgba(182,156,255,.45);border-radius:10px;padding:8px 8px 8px 16px;z-index:5;overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
 .sw{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px}
 .bar{display:block;width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:2px}
@@ -112,6 +128,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     <div class="chip"><span>links</span><strong id="st-links">0</strong></div>
     <div class="chip"><span>themes</span><strong id="st-themes">0</strong></div>
     <div class="chip"><i class="dot" aria-hidden="true"></i><span>latest</span><strong id="st-date">—</strong></div>
+    <div class="chip" id="unsaved" hidden><i class="dot" aria-hidden="true"></i>not exported yet</div>
   </div>
 </header>
 
@@ -156,10 +173,34 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
 </div>
 
 <dialog id="list" aria-labelledby="list-title">
-  <div class="dh"><i class="sw" id="list-sw" aria-hidden="true"></i><h2 id="list-title"></h2><button class="btn" type="button" id="list-close">Close</button></div>
+  <div class="dh"><i class="sw" id="list-sw" aria-hidden="true"></i><h2 id="list-title"></h2><button class="btn" type="button" id="list-new">New note</button><button class="btn" type="button" id="list-close">Close</button></div>
   <input type="search" id="list-filter" placeholder="Filter by title or notion" aria-label="Filter notes by title or notion">
   <ul id="list-notes"></ul>
 </dialog>
+
+<dialog id="editor" aria-labelledby="ed-heading">
+  <div class="dh"><h2 id="ed-heading"></h2><button class="btn" type="button" id="ed-close">Cancel</button></div>
+  <form id="ed-form" novalidate>
+    <label>Title<input id="ed-title" maxlength="200" autocomplete="off"></label>
+    <div class="two">
+      <label>Theme<input id="ed-theme" maxlength="80" list="ed-themes" autocomplete="off"></label>
+      <label>Date<input id="ed-date" type="date"></label>
+    </div>
+    <label>Notions, separated by commas<input id="ed-notions" autocomplete="off" placeholder="ssh, encryption"></label>
+    <label>Text (markdown). Write [[Note title]] to link to another note<textarea id="ed-body" maxlength="200000" spellcheck="true"></textarea></label>
+    <div class="lk"><span>Linked notes</span><div class="tags" id="ed-links"></div>
+      <input id="ed-link" list="ed-titles" autocomplete="off" placeholder="Type a title to add a link" aria-label="Add a link to a note"></div>
+    <label>Address (optional)<input id="ed-url" autocomplete="off" inputmode="url" placeholder="https://…"></label>
+    <p class="err" id="ed-err" role="alert"></p>
+    <div class="btns">
+      <button class="btn primary" type="submit">Save note</button>
+      <button class="btn" type="button" id="ed-export">Export .md</button>
+      <button class="btn danger push" type="button" id="ed-delete">Delete</button>
+    </div>
+    <datalist id="ed-themes"></datalist><datalist id="ed-titles"></datalist>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button class="btn" type="button" id="toast-undo">Undo</button></div>
 
 <footer>
   <div class="timeline">
@@ -169,6 +210,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     <span id="tl-label">—</span>
   </div>
   <div class="btns">
+    <button class="btn primary" type="button" id="new-note">New note</button>
     <button class="btn" type="button" id="import">Import…</button>
     <button class="btn" type="button" id="export-enc">Export encrypted</button>
     <button class="btn" type="button" id="export-plain">Export (not encrypted)</button>
@@ -213,7 +255,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
 
   // ---------- state ----------
   let bundle = null, G = null, nodes = [], neighbors = [], themeById = new Map();
-  let pending = null, gateMode = null;
+  let pending = null, gateMode = null, past = [], dirty = false;
   const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, hover: -1, pin: -1, lastPanel: -1 };
 
   function layout() {
@@ -222,8 +264,8 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       const y = 1 - ((i + 0.5) / k) * 1.6, r = Math.sqrt(1 - y * y), phi = i * 2.399963;
       return [t.id, [Math.cos(phi) * r, y, Math.sin(phi) * r]];
     }));
-    const rand = rng(42);
     nodes = G.notes.map((n) => {
+      const rand = rng([...n.id].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619), 2166136261)); // same id, same place
       const d = dirs.get(n.theme);
       const v = [d[0] + (rand() - 0.5) * 1.1, d[1] + (rand() - 0.5) * 1.1, d[2] + (rand() - 0.5) * 1.1];
       const l = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -235,7 +277,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   }
 
   // ---------- loading ----------
-  function load(raw) {
+  function setBundle(raw) {
     bundle = validateBundle(raw);
     G = buildGraph(bundle);
     layout();
@@ -244,6 +286,12 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     $('st-themes').textContent = G.themes.length;
     $('timeline').max = G.notes.length;
     buildThemeButtons();
+    S.lastPanel = -1;
+  }
+
+  function load(raw) {
+    setBundle(raw);
+    past = []; setDirty(false); hideToast();
     if ($('list').open) $('list').close();
     S.pin = -1; S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
     S.shown = reduceMotion ? G.notes.length : 0;
@@ -255,6 +303,8 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   async function openText(text) {
     let obj;
     try { obj = JSON.parse(text); } catch { throw new Error('This file is not valid JSON'); }
+    if (!isEncrypted(obj)) validateBundle(obj); // refuse a bad file before asking anything
+    if (dirty && !window.confirm('Open this file and lose the changes you have not exported?')) return;
     if (isEncrypted(obj)) { pending = obj; showGate('unlock'); return; }
     load(obj);
   }
@@ -305,6 +355,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
         if (pass !== $('gate-pass2').value) throw new Error('Passphrases do not match');
         const env = await encryptJson(bundle, pass);
         download(JSON.stringify(env), `${slug(G.title)}.noteseed`);
+        setDirty(false);
         hideGate();
       }
     } catch (err) {
@@ -317,7 +368,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   $('gate-cancel').addEventListener('click', () => { pending = null; hideGate(); });
   $('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
   $('import').addEventListener('click', () => $('file').click());
-  $('export-plain').addEventListener('click', () => { if (bundle) download(JSON.stringify(bundle, null, 2), `${slug(G.title)}.json`); });
+  $('export-plain').addEventListener('click', () => { if (bundle) { download(JSON.stringify(bundle, null, 2), `${slug(G.title)}.json`); setDirty(false); } });
   $('export-enc').addEventListener('click', () => { if (bundle) showGate('export'); });
   window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
   window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
@@ -325,8 +376,8 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gateMode && GATE[gateMode].cancel()) hideGate(); });
 
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'knowledge';
-  function download(text, name) {
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  function download(text, name, type = 'application/json') {
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = make('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -356,7 +407,6 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   }
 
   // ---------- all notes of one theme (whatever the timeline shows) ----------
-  const safeUrl = (u) => (u && /^(https?:\/\/|\/|\.\/|\.\.\/)/.test(u) ? u : null);
   let listTheme = null;
   function openList(t) {
     listTheme = t;
@@ -377,8 +427,11 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       b.append(make('span', null, n.title), make('small', null, [n.date, ...n.notions].join(' · ')));
       b.addEventListener('click', () => showOnMap(i));
       li.append(b);
+      const ed = make('button', 'act', 'Edit'); ed.type = 'button'; ed.setAttribute('aria-label', `Edit: ${n.title}`);
+      ed.addEventListener('click', () => openEditor(n.id));
       const url = safeUrl(n.url);
       if (url) { const a = make('a', null, 'Read ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `Read: ${n.title}`); li.append(a); }
+      li.append(ed);
       return li;
     }));
     if (!found.length) $('list-notes').append(make('li', 'hint', 'No note matches this filter.'));
@@ -388,6 +441,127 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     S.focus = null; S.pin = i; S.shown = G.notes.length; S.born = []; S.lastPanel = -1;
     canvas.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
   }
+  // ---------- add, edit, delete, export one note ----------
+  // Changes live in this page's memory until the knowledge is exported: nothing is written silently.
+  let ed = null; // { id, note, links, start }
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const formState = () => JSON.stringify(['title', 'theme', 'date', 'notions', 'body', 'url'].map((k) => $(`ed-${k}`).value).concat(ed.links));
+
+  function openEditor(id, theme = '') {
+    const note = id ? bundle.notes.find((n) => n.id === id) : null;
+    ed = { id, note, links: note ? [...note.links] : [] };
+    $('ed-heading').textContent = note ? 'Edit note' : 'New note';
+    $('ed-title').value = note ? note.title : '';
+    $('ed-theme').value = note ? note.theme : theme;
+    $('ed-date').value = note ? note.date : today();
+    $('ed-notions').value = note ? note.notions.join(', ') : '';
+    $('ed-body').value = note ? note.body || '' : '';
+    $('ed-body').placeholder = note && !note.body ? 'This file holds no text for this note. Your original markdown file is not changed.' : '';
+    $('ed-url').value = note ? note.url : '';
+    $('ed-link').value = ''; $('ed-err').textContent = '';
+    $('ed-export').hidden = $('ed-delete').hidden = !note;
+    $('ed-themes').replaceChildren(...(G ? G.themes : []).map((t) => { const o = make('option'); o.value = t.id; return o; }));
+    $('ed-titles').replaceChildren();
+    renderLinks();
+    ed.start = formState();
+    if (!$('editor').open) $('editor').showModal();
+    $('ed-form').scrollTop = 0;
+    $('ed-title').focus();
+  }
+  function renderLinks() {
+    const titles = new Map((bundle ? bundle.notes : []).map((n) => [n.id, n.title]));
+    const known = ed.links.filter((l) => titles.has(l));
+    $('ed-links').replaceChildren(...known.map((l) => {
+      const b = make('button', 'tag', `${titles.get(l)} ✕`); b.type = 'button'; b.setAttribute('aria-label', `Remove link to ${titles.get(l)}`);
+      b.addEventListener('click', () => { ed.links = ed.links.filter((x) => x !== l); renderLinks(); $('ed-link').focus(); });
+      return b;
+    }));
+  }
+  function addTypedLink() {
+    const q = $('ed-link').value.trim().toLowerCase();
+    if (!q) return true;
+    const hit = (bundle ? bundle.notes : []).find((n) => n.id !== ed.id && n.title.toLowerCase() === q);
+    if (!hit) return false;
+    if (!ed.links.includes(hit.id)) ed.links.push(hit.id);
+    $('ed-link').value = ''; renderLinks();
+    return true;
+  }
+  $('ed-link').addEventListener('input', () => {
+    const q = $('ed-link').value.trim().toLowerCase();
+    const hits = q ? bundle ? bundle.notes.filter((n) => n.id !== ed.id && n.title.toLowerCase().includes(q)).slice(0, 30) : [] : [];
+    if (hits.some((n) => n.title.toLowerCase() === q) && !hits.some((n) => n.title.toLowerCase() !== q)) { addTypedLink(); return; }
+    $('ed-titles').replaceChildren(...hits.map((n) => { const o = make('option'); o.value = n.title; return o; }));
+  });
+  $('ed-link').addEventListener('change', addTypedLink);
+  $('ed-link').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!addTypedLink()) $('ed-err').textContent = 'No note has this title'; } });
+
+  const mayClose = () => !ed || formState() === ed.start || window.confirm('Discard the changes made to this note?');
+  $('ed-close').addEventListener('click', () => { if (mayClose()) $('editor').close(); });
+  $('editor').addEventListener('cancel', (e) => { if (e.target === $('editor') && !mayClose()) e.preventDefault(); });
+
+  function commit(next, message, pinId) {
+    const first = !G;
+    past.push(bundle); if (past.length > 20) past.shift();
+    refresh(next, pinId);
+    if (first) hideGate();
+    setDirty(true); toast(message, true);
+  }
+  function refresh(next, pinId) {
+    setBundle(next);
+    if (!themeById.has(S.focus)) S.focus = null;
+    S.shown = G.notes.length; S.born = []; S.playing = !reduceMotion; setPlayLabel();
+    S.pin = pinId ? G.notes.findIndex((n) => n.id === pinId) : -1;
+    if ($('list').open) { if (themeById.has(listTheme.id)) { listTheme = themeById.get(listTheme.id); renderList(); } else $('list').close(); }
+  }
+  $('ed-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!addTypedLink()) { $('ed-err').textContent = `No note is called “${$('ed-link').value.trim()}”. Clear the link field or pick a title from the list.`; return; }
+    const url = $('ed-url').value.trim();
+    try {
+      if (url && !safeUrl(url)) throw new Error('The address must start with https://, http://, / or ./');
+      const typed = $('ed-notions').value;
+      const same = ed.note && typed === ed.note.notions.join(', ');
+      const { bundle: next, id } = saveNote(bundle || { format: FORMAT, version: 1, title: 'My knowledge', notes: [] }, {
+        id: ed.id, title: $('ed-title').value, theme: $('ed-theme').value, date: $('ed-date').value || today(),
+        notions: same ? ed.note.notions : typed.split(',').map((x) => x.trim().replace(/^#/, '')),
+        links: ed.links, url, body: $('ed-body').value,
+      });
+      const added = !ed.id;
+      $('editor').close();
+      commit(next, `${added ? 'Added' : 'Saved'}: ${$('ed-title').value.trim()}`, id);
+    } catch (err) { $('ed-err').textContent = err.message; }
+  });
+  $('ed-delete').addEventListener('click', () => {
+    const { id, note } = ed;
+    $('editor').close();
+    commit(deleteNote(bundle, id), `Deleted: ${note.title}`);
+  });
+  $('ed-export').addEventListener('click', () => {
+    if (formState() !== ed.start) { $('ed-err').textContent = 'Save the note first, then export it.'; return; }
+    const f = noteToMarkdown(bundle, ed.id);
+    download(f.text, f.name, 'text/markdown');
+    $('ed-err').textContent = ed.note.body ? '' : `${f.name} holds no text: do not replace your original file with it.`;
+  });
+  $('new-note').addEventListener('click', () => openEditor(null, S.focus || ''));
+  $('list-new').addEventListener('click', () => openEditor(null, listTheme.id));
+
+  function setDirty(v) { dirty = v; $('unsaved').hidden = !v; }
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  let toastTimer = 0;
+  function toast(text, undo) {
+    $('toast-text').textContent = text; $('toast-undo').hidden = !undo; $('toast').hidden = false;
+    ($('list').open ? $('list') : document.body).append($('toast')); // stay reachable above the open list
+    clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 12000);
+  }
+  $('list').addEventListener('close', () => document.body.append($('toast')));
+  function hideToast() { $('toast').hidden = true; }
+  $('toast-undo').addEventListener('click', () => {
+    if (!past.length) return;
+    const prev = past.pop();
+    if (prev) refresh(prev); else refresh({ ...bundle, notes: [] });
+    setDirty(true); toast('Undone', past.length > 0);
+  });
+
   $('list-filter').addEventListener('input', renderList);
   $('list-close').addEventListener('click', () => $('list').close());
   $('list').addEventListener('click', (e) => { if (e.target === $('list')) $('list').close(); });
@@ -440,7 +614,9 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   canvas.addEventListener('click', () => {
     const n = G && S.hover >= 0 ? G.notes[S.hover] : null;
     S.pin = -1;
-    if (n && safeUrl(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
+    if (!n) return;
+    if (safeUrl(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
+    else if (!document.body.classList.contains('embed')) openEditor(n.id);
   });
 
   // ---------- drawing ----------
@@ -497,7 +673,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     if (S.mx != null) pr.forEach((q, i) => { const d = (q[0] - S.mx) ** 2 + (q[1] - S.my) ** 2; if (d < best) { best = d; hov = i; } });
     S.hover = hov;
     if (hov < 0 && S.pin >= 0 && S.pin < pr.length) hov = S.pin;
-    canvas.style.cursor = S.hover >= 0 && G.notes[S.hover].url ? 'pointer' : 'crosshair';
+    canvas.style.cursor = S.hover >= 0 ? 'pointer' : 'crosshair';
     const focus = S.focus;
 
     // links
@@ -533,11 +709,11 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       const n = G.notes[hov], q = pr[hov], th = themeById.get(n.theme);
       const tx = Math.min(q[0] + 14, W - 250), ty = Math.max(Math.min(q[1] + 12, H - 80), 10);
       g.globalAlpha = 0.94; g.fillStyle = '#120e20'; g.strokeStyle = th.color; g.lineWidth = 1;
-      g.beginPath(); g.rect(tx, ty, 236, n.url ? 76 : 62); g.fill(); g.stroke(); g.globalAlpha = 1;
+      g.beginPath(); g.rect(tx, ty, 236, 76); g.fill(); g.stroke(); g.globalAlpha = 1;
       g.font = `700 12px ${MONO}`; g.fillStyle = '#ece8ff'; g.fillText(n.title.slice(0, 30), tx + 10, ty + 20);
       g.font = `11px ${MONO}`; g.fillStyle = th.color; g.fillText(`${th.name} · ${n.date}`, tx + 10, ty + 36);
       g.fillStyle = '#a49dc4'; g.fillText(n.notions.join(' · ').slice(0, 34), tx + 10, ty + 52);
-      if (n.url) { g.fillStyle = '#b69cff'; g.fillText('click to open ↗', tx + 10, ty + 68); }
+      g.fillStyle = '#b69cff'; g.fillText(n.url ? 'click to read ↗' : 'click to open', tx + 10, ty + 68);
     }
 
     // HUD bars
