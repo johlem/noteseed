@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [18, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Build an encrypted page and read the data back
+        env:
+          NOTESEED_PASSPHRASE: only-for-this-test
+        run: |
+          node bin/noteseed.js build examples/notes -o /tmp/page.html --with-text --encrypt
+          node bin/noteseed.js export examples/notes -o /tmp/k.noteseed --with-text --encrypt
+          node bin/noteseed.js stats /tmp/k.noteseed
+          ! grep -q "Sample note" /tmp/page.html /tmp/k.noteseed
