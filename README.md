@@ -13,6 +13,8 @@ notes that share an idea are linked, and the brain grows note by note in the ord
   Content-Security-Policy: it cannot load or send anything.
 - **Browse by theme.** Isolate a theme on the map, or open the full list of its notes, filter it, and
   click a note to find it on the map.
+- **Explore.** Zoom with the wheel, a pinch or the buttons, drag to turn the brain, Shift + drag to move it.
+  Titles appear as you get closer.
 - **Edit in the page.** Add, change, delete and undo; export one note as markdown, or everything.
 - **No dependencies.** Node 18+ and nothing else.
 

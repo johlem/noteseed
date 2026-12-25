@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9DFrj0RCjL4rCIOE2yeqqYsyi3UW9GmstPxLWxytllk='; style-src 'sha256-fgPJENzBO6t/SU75eoo/jjqdcOBAyzYGEwueqSe7GlE='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YrmrnDbnqixyUU1uLnPlmXYOjnM2PZwk+pZEwTds00s='; style-src 'sha256-TedqiO1ihEtIyPaqud829Jn37JQs1JymuqV+ME4MkRM='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Noteseed demo · Noteseed</title>
@@ -80,7 +80,13 @@ dialog::backdrop{background:rgba(10,8,18,.78)}
 .entry .dot{margin-top:5px;flex-shrink:0}
 .entry small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
 .stage{flex:999 1 560px;min-width:0;position:relative;height:clamp(440px,68vh,760px);background:radial-gradient(ellipse at 50% 40%,#171127 0%,var(--bg) 70%);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.zoom{position:absolute;left:14px;bottom:40px;display:flex;border:1px solid rgba(182,156,255,.35);border-radius:8px;overflow:hidden;background:rgba(17,14,28,.85)}
+.zoom button{min-width:44px;min-height:40px;background:transparent;border:0;color:var(--text);font:inherit;cursor:pointer}
+.zoom button+button{border-left:1px solid rgba(182,156,255,.2)}
+.zoom button:hover:not(:disabled){background:rgba(182,156,255,.16)}
+.zoom button:disabled{color:var(--dim);cursor:default}
+.zoom button:focus-visible{outline-offset:-2px}
 .ov{position:absolute;pointer-events:none;font-size:11px;color:var(--dim)}
 .ov.tl{top:14px;left:16px}.ov.tr{top:14px;right:16px;text-align:right;line-height:1.6}
 .ov.bc{bottom:12px;left:0;right:0;text-align:center;letter-spacing:.12em}
@@ -149,7 +155,12 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     <canvas id="brain" role="img" aria-label="Particle brain: each coloured point is a note, each arc a shared notion"></canvas>
     <div class="ov tl"><b>Knowledge map</b>● grows with every note added</div>
     <div class="ov tr"><div id="ov-nodes">nodes 0</div><div id="ov-links">links 0</div><div id="ov-focus">focus · all</div></div>
-    <div class="ov bc">themes · notes · notions · links</div>
+    <div class="ov bc" id="ov-legend">themes · notes · notions · links</div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" id="zoom-reset" aria-label="Reset the view" title="Reset the view">100%</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in (or use the wheel, or pinch)">+</button>
+    </div>
     <div id="gate" hidden>
       <form class="card" id="gate-form" novalidate>
         <h3 id="gate-title"></h3>
@@ -226,7 +237,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
 </footer>
 </div>
 <noscript>Noteseed needs JavaScript to draw the knowledge map.</noscript>
-<script type="application/json" id="noteseed-data">{"format":"noteseed-knowledge","version":1,"title":"Noteseed demo","exportedAt":"2026-12-25T14:11:11.233Z","notes":[{"id":"ai/embeddings.md","title":"Embeddings","theme":"ai","notions":["embeddings","vectors"],"links":[],"date":"2026-11-01","url":"","body":"# Embeddings\n\nSample note about Embeddings."},{"id":"ai/local-llms.md","title":"Local LLMs","theme":"ai","notions":["tokens","memory"],"links":[],"date":"2026-12-08","url":"","body":"# Local LLMs\n\nSample note about Local LLMs."},{"id":"ai/prompt-injection.md","title":"Prompt injection","theme":"ai","notions":["tokens","owasp","rules"],"links":[],"date":"2026-11-29","url":"","body":"# Prompt injection\n\nSample note about Prompt injection."},{"id":"ai/rag.md","title":"RAG","theme":"ai","notions":["embeddings","search","tokens"],"links":["ai/embeddings.md"],"date":"2026-11-15","url":"","body":"# RAG\n\nSample note about RAG. See also [[Embeddings]]."},{"id":"ai/transformers.md","title":"Transformers","theme":"ai","notions":["attention","tokens"],"links":[],"date":"2026-10-10","url":"","body":"# Transformers\n\nSample note about Transformers."},{"id":"crypto/aes.md","title":"AES","theme":"crypto","notions":["encryption","symmetric"],"links":[],"date":"2026-10-17","url":"","body":"# AES\n\nSample note about AES."},{"id":"crypto/digital-signatures.md","title":"Digital signatures","theme":"crypto","notions":["hashing","asymmetric","certificates"],"links":["crypto/hashing.md"],"date":"2026-11-22","url":"","body":"# Digital signatures\n\nSample note about Digital signatures. See also [[Hashing]]."},{"id":"crypto/hashing.md","title":"Hashing","theme":"crypto","notions":["hashing","integrity"],"links":[],"date":"2026-10-04","url":"","body":"# Hashing\n\nSample note about Hashing."},{"id":"crypto/pki.md","title":"PKI","theme":"crypto","notions":["certificates","tls","identity"],"links":[],"date":"2026-11-08","url":"","body":"# PKI\n\nSample note about PKI."},{"id":"crypto/rsa.md","title":"RSA","theme":"crypto","notions":["encryption","asymmetric","certificates"],"links":[],"date":"2026-10-25","url":"","body":"# RSA\n\nSample note about RSA."},{"id":"grc/dora.md","title":"DORA","theme":"grc","notions":["risk","resilience"],"links":[],"date":"2026-10-11","url":"","body":"# DORA\n\nSample note about DORA."},{"id":"grc/iam.md","title":"IAM","theme":"grc","notions":["identity","permissions","controls"],"links":[],"date":"2026-11-24","url":"","body":"# IAM\n\nSample note about IAM."},{"id":"grc/incident-management.md","title":"Incident management","theme":"grc","notions":["incidents","logs"],"links":["grc/nis2.md"],"date":"2026-12-05","url":"","body":"# Incident management\n\nSample note about Incident management. See also [[NIS2]]."},{"id":"grc/iso-27001.md","title":"ISO 27001","theme":"grc","notions":["risk","controls"],"links":[],"date":"2026-11-10","url":"","body":"# ISO 27001\n\nSample note about ISO 27001."},{"id":"grc/nis2.md","title":"NIS2","theme":"grc","notions":["risk","incidents"],"links":["grc/dora.md"],"date":"2026-10-27","url":"","body":"# NIS2\n\nSample note about NIS2. See also [[DORA]]."},{"id":"linux/cron.md","title":"cron","theme":"linux","notions":["services","scheduling"],"links":[],"date":"2026-11-28","url":"","body":"# cron\n\nSample note about cron."},{"id":"linux/grep-and-awk.md","title":"grep and awk","theme":"linux","notions":["text","logs"],"links":[],"date":"2026-10-31","url":"","body":"# grep and awk\n\nSample note about grep and awk."},{"id":"linux/linux-permissions.md","title":"Linux permissions","theme":"linux","notions":["files","permissions"],"links":[],"date":"2026-10-03","url":"","body":"# Linux permissions\n\nSample note about Linux permissions."},{"id":"linux/processes-and-signals.md","title":"Processes and signals","theme":"linux","notions":["processes","signals"],"links":[],"date":"2026-11-14","url":"","body":"# Processes and signals\n\nSample note about Processes and signals."},{"id":"linux/systemd.md","title":"systemd","theme":"linux","notions":["services","logs"],"links":[],"date":"2026-10-18","url":"","body":"# systemd\n\nSample note about systemd."},{"id":"network/dns.md","title":"DNS","theme":"network","notions":["dns","udp"],"links":[],"date":"2026-11-12","url":"","body":"# DNS\n\nSample note about DNS."},{"id":"network/netcat.md","title":"netcat","theme":"network","notions":["tcp","ports","shell"],"links":["network/tcpdump.md"],"date":"2026-10-08","url":"","body":"# netcat\n\nSample note about netcat. See also [[tcpdump]]."},{"id":"network/nftables-firewall.md","title":"nftables firewall","theme":"network","notions":["ports","rules","linux"],"links":[],"date":"2026-10-29","url":"","body":"# nftables firewall\n\nSample note about nftables firewall."},{"id":"network/reverse-proxy.md","title":"Reverse proxy","theme":"network","notions":["http","proxy","tls"],"links":[],"date":"2026-10-22","url":"","body":"# Reverse proxy\n\nSample note about Reverse proxy."},{"id":"network/scp.md","title":"scp","theme":"network","notions":["ssh","files"],"links":["network/ssh-tunnels.md"],"date":"2026-12-06","url":"","body":"# scp\n\nSample note about scp. See also [[SSH tunnels]]."},{"id":"network/ssh-tunnels.md","title":"SSH tunnels","theme":"network","notions":["ssh","encryption","ports","proxy"],"links":[],"date":"2026-10-15","url":"","body":"# SSH tunnels\n\nSample note about SSH tunnels."},{"id":"network/tcpdump.md","title":"tcpdump","theme":"network","notions":["packets","tcp","capture"],"links":[],"date":"2026-10-01","url":"","body":"# tcpdump\n\nSample note about tcpdump."},{"id":"network/tls.md","title":"TLS","theme":"network","notions":["tls","encryption","certificates"],"links":["crypto/pki.md"],"date":"2026-11-19","url":"","body":"# TLS\n\nSample note about TLS. See also [[PKI]]."},{"id":"network/tmux.md","title":"tmux","theme":"network","notions":["terminal","ssh"],"links":[],"date":"2026-11-26","url":"","body":"# tmux\n\nSample note about tmux."},{"id":"network/waf.md","title":"WAF","theme":"network","notions":["http","rules","owasp"],"links":[],"date":"2026-11-05","url":"","body":"# WAF\n\nSample note about WAF."},{"id":"reverse/debugging-with-gdb.md","title":"Debugging with gdb","theme":"reverse","notions":["registers","processes"],"links":[],"date":"2026-11-21","url":"","body":"# Debugging with gdb\n\nSample note about Debugging with gdb."},{"id":"reverse/elf-format.md","title":"ELF format","theme":"reverse","notions":["binaries","memory"],"links":["reverse/x86-assembly.md"],"date":"2026-10-24","url":"","body":"# ELF format\n\nSample note about ELF format. See also [[x86 assembly]]."},{"id":"reverse/ghidra.md","title":"Ghidra","theme":"reverse","notions":["binaries","decompilation"],"links":[],"date":"2026-11-07","url":"","body":"# Ghidra\n\nSample note about Ghidra."},{"id":"reverse/obfuscation.md","title":"Obfuscation","theme":"reverse","notions":["binaries","encryption"],"links":[],"date":"2026-12-03","url":"","body":"# Obfuscation\n\nSample note about Obfuscation."},{"id":"reverse/x86-assembly.md","title":"x86 assembly","theme":"reverse","notions":["registers","memory"],"links":[],"date":"2026-10-13","url":"","body":"# x86 assembly\n\nSample note about x86 assembly."},{"id":"windows/active-directory.md","title":"Active Directory","theme":"windows","notions":["ad","kerberos","identity"],"links":[],"date":"2026-10-06","url":"","body":"# Active Directory\n\nSample note about Active Directory."},{"id":"windows/exchange.md","title":"Exchange","theme":"windows","notions":["email","ad"],"links":[],"date":"2026-11-17","url":"","body":"# Exchange\n\nSample note about Exchange."},{"id":"windows/kerberos.md","title":"Kerberos","theme":"windows","notions":["kerberos","encryption","tickets"],"links":["windows/active-directory.md"],"date":"2026-10-20","url":"","body":"# Kerberos\n\nSample note about Kerberos. See also [[Active Directory]]."},{"id":"windows/powershell.md","title":"PowerShell","theme":"windows","notions":["scripting","ad"],"links":[],"date":"2026-11-03","url":"","body":"# PowerShell\n\nSample note about PowerShell."},{"id":"windows/windows-event-logs.md","title":"Windows event logs","theme":"windows","notions":["logs","events"],"links":[],"date":"2026-12-01","url":"","body":"# Windows event logs\n\nSample note about Windows event logs."}]}</script>
+<script type="application/json" id="noteseed-data">{"format":"noteseed-knowledge","version":1,"title":"Noteseed demo","exportedAt":"2026-12-25T14:17:59.637Z","notes":[{"id":"ai/embeddings.md","title":"Embeddings","theme":"ai","notions":["embeddings","vectors"],"links":[],"date":"2026-11-01","url":"","body":"# Embeddings\n\nSample note about Embeddings."},{"id":"ai/local-llms.md","title":"Local LLMs","theme":"ai","notions":["tokens","memory"],"links":[],"date":"2026-12-08","url":"","body":"# Local LLMs\n\nSample note about Local LLMs."},{"id":"ai/prompt-injection.md","title":"Prompt injection","theme":"ai","notions":["tokens","owasp","rules"],"links":[],"date":"2026-11-29","url":"","body":"# Prompt injection\n\nSample note about Prompt injection."},{"id":"ai/rag.md","title":"RAG","theme":"ai","notions":["embeddings","search","tokens"],"links":["ai/embeddings.md"],"date":"2026-11-15","url":"","body":"# RAG\n\nSample note about RAG. See also [[Embeddings]]."},{"id":"ai/transformers.md","title":"Transformers","theme":"ai","notions":["attention","tokens"],"links":[],"date":"2026-10-10","url":"","body":"# Transformers\n\nSample note about Transformers."},{"id":"crypto/aes.md","title":"AES","theme":"crypto","notions":["encryption","symmetric"],"links":[],"date":"2026-10-17","url":"","body":"# AES\n\nSample note about AES."},{"id":"crypto/digital-signatures.md","title":"Digital signatures","theme":"crypto","notions":["hashing","asymmetric","certificates"],"links":["crypto/hashing.md"],"date":"2026-11-22","url":"","body":"# Digital signatures\n\nSample note about Digital signatures. See also [[Hashing]]."},{"id":"crypto/hashing.md","title":"Hashing","theme":"crypto","notions":["hashing","integrity"],"links":[],"date":"2026-10-04","url":"","body":"# Hashing\n\nSample note about Hashing."},{"id":"crypto/pki.md","title":"PKI","theme":"crypto","notions":["certificates","tls","identity"],"links":[],"date":"2026-11-08","url":"","body":"# PKI\n\nSample note about PKI."},{"id":"crypto/rsa.md","title":"RSA","theme":"crypto","notions":["encryption","asymmetric","certificates"],"links":[],"date":"2026-10-25","url":"","body":"# RSA\n\nSample note about RSA."},{"id":"grc/dora.md","title":"DORA","theme":"grc","notions":["risk","resilience"],"links":[],"date":"2026-10-11","url":"","body":"# DORA\n\nSample note about DORA."},{"id":"grc/iam.md","title":"IAM","theme":"grc","notions":["identity","permissions","controls"],"links":[],"date":"2026-11-24","url":"","body":"# IAM\n\nSample note about IAM."},{"id":"grc/incident-management.md","title":"Incident management","theme":"grc","notions":["incidents","logs"],"links":["grc/nis2.md"],"date":"2026-12-05","url":"","body":"# Incident management\n\nSample note about Incident management. See also [[NIS2]]."},{"id":"grc/iso-27001.md","title":"ISO 27001","theme":"grc","notions":["risk","controls"],"links":[],"date":"2026-11-10","url":"","body":"# ISO 27001\n\nSample note about ISO 27001."},{"id":"grc/nis2.md","title":"NIS2","theme":"grc","notions":["risk","incidents"],"links":["grc/dora.md"],"date":"2026-10-27","url":"","body":"# NIS2\n\nSample note about NIS2. See also [[DORA]]."},{"id":"linux/cron.md","title":"cron","theme":"linux","notions":["services","scheduling"],"links":[],"date":"2026-11-28","url":"","body":"# cron\n\nSample note about cron."},{"id":"linux/grep-and-awk.md","title":"grep and awk","theme":"linux","notions":["text","logs"],"links":[],"date":"2026-10-31","url":"","body":"# grep and awk\n\nSample note about grep and awk."},{"id":"linux/linux-permissions.md","title":"Linux permissions","theme":"linux","notions":["files","permissions"],"links":[],"date":"2026-10-03","url":"","body":"# Linux permissions\n\nSample note about Linux permissions."},{"id":"linux/processes-and-signals.md","title":"Processes and signals","theme":"linux","notions":["processes","signals"],"links":[],"date":"2026-11-14","url":"","body":"# Processes and signals\n\nSample note about Processes and signals."},{"id":"linux/systemd.md","title":"systemd","theme":"linux","notions":["services","logs"],"links":[],"date":"2026-10-18","url":"","body":"# systemd\n\nSample note about systemd."},{"id":"network/dns.md","title":"DNS","theme":"network","notions":["dns","udp"],"links":[],"date":"2026-11-12","url":"","body":"# DNS\n\nSample note about DNS."},{"id":"network/netcat.md","title":"netcat","theme":"network","notions":["tcp","ports","shell"],"links":["network/tcpdump.md"],"date":"2026-10-08","url":"","body":"# netcat\n\nSample note about netcat. See also [[tcpdump]]."},{"id":"network/nftables-firewall.md","title":"nftables firewall","theme":"network","notions":["ports","rules","linux"],"links":[],"date":"2026-10-29","url":"","body":"# nftables firewall\n\nSample note about nftables firewall."},{"id":"network/reverse-proxy.md","title":"Reverse proxy","theme":"network","notions":["http","proxy","tls"],"links":[],"date":"2026-10-22","url":"","body":"# Reverse proxy\n\nSample note about Reverse proxy."},{"id":"network/scp.md","title":"scp","theme":"network","notions":["ssh","files"],"links":["network/ssh-tunnels.md"],"date":"2026-12-06","url":"","body":"# scp\n\nSample note about scp. See also [[SSH tunnels]]."},{"id":"network/ssh-tunnels.md","title":"SSH tunnels","theme":"network","notions":["ssh","encryption","ports","proxy"],"links":[],"date":"2026-10-15","url":"","body":"# SSH tunnels\n\nSample note about SSH tunnels."},{"id":"network/tcpdump.md","title":"tcpdump","theme":"network","notions":["packets","tcp","capture"],"links":[],"date":"2026-10-01","url":"","body":"# tcpdump\n\nSample note about tcpdump."},{"id":"network/tls.md","title":"TLS","theme":"network","notions":["tls","encryption","certificates"],"links":["crypto/pki.md"],"date":"2026-11-19","url":"","body":"# TLS\n\nSample note about TLS. See also [[PKI]]."},{"id":"network/tmux.md","title":"tmux","theme":"network","notions":["terminal","ssh"],"links":[],"date":"2026-11-26","url":"","body":"# tmux\n\nSample note about tmux."},{"id":"network/waf.md","title":"WAF","theme":"network","notions":["http","rules","owasp"],"links":[],"date":"2026-11-05","url":"","body":"# WAF\n\nSample note about WAF."},{"id":"reverse/debugging-with-gdb.md","title":"Debugging with gdb","theme":"reverse","notions":["registers","processes"],"links":[],"date":"2026-11-21","url":"","body":"# Debugging with gdb\n\nSample note about Debugging with gdb."},{"id":"reverse/elf-format.md","title":"ELF format","theme":"reverse","notions":["binaries","memory"],"links":["reverse/x86-assembly.md"],"date":"2026-10-24","url":"","body":"# ELF format\n\nSample note about ELF format. See also [[x86 assembly]]."},{"id":"reverse/ghidra.md","title":"Ghidra","theme":"reverse","notions":["binaries","decompilation"],"links":[],"date":"2026-11-07","url":"","body":"# Ghidra\n\nSample note about Ghidra."},{"id":"reverse/obfuscation.md","title":"Obfuscation","theme":"reverse","notions":["binaries","encryption"],"links":[],"date":"2026-12-03","url":"","body":"# Obfuscation\n\nSample note about Obfuscation."},{"id":"reverse/x86-assembly.md","title":"x86 assembly","theme":"reverse","notions":["registers","memory"],"links":[],"date":"2026-10-13","url":"","body":"# x86 assembly\n\nSample note about x86 assembly."},{"id":"windows/active-directory.md","title":"Active Directory","theme":"windows","notions":["ad","kerberos","identity"],"links":[],"date":"2026-10-06","url":"","body":"# Active Directory\n\nSample note about Active Directory."},{"id":"windows/exchange.md","title":"Exchange","theme":"windows","notions":["email","ad"],"links":[],"date":"2026-11-17","url":"","body":"# Exchange\n\nSample note about Exchange."},{"id":"windows/kerberos.md","title":"Kerberos","theme":"windows","notions":["kerberos","encryption","tickets"],"links":["windows/active-directory.md"],"date":"2026-10-20","url":"","body":"# Kerberos\n\nSample note about Kerberos. See also [[Active Directory]]."},{"id":"windows/powershell.md","title":"PowerShell","theme":"windows","notions":["scripting","ad"],"links":[],"date":"2026-11-03","url":"","body":"# PowerShell\n\nSample note about PowerShell."},{"id":"windows/windows-event-logs.md","title":"Windows event logs","theme":"windows","notions":["logs","events"],"links":[],"date":"2026-12-01","url":"","body":"# Windows event logs\n\nSample note about Windows event logs."}]}</script>
 <script id="noteseed-app">
 'use strict';
 // Shared by the CLI (Node) and the viewer page (browser): no imports, no Node APIs.
@@ -529,7 +540,7 @@ async function decryptJson(env, passphrase) {
   // ---------- state ----------
   let bundle = null, G = null, nodes = [], neighbors = [], themeById = new Map();
   let pending = null, gateMode = null, past = [], dirty = false;
-  const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, hover: -1, pin: -1, lastPanel: -1 };
+  const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, tilt: 0.3, zoom: 1, px: 0, py: 0, drag: false, hover: -1, pin: -1, lastPanel: -1 };
 
   function layout() {
     const k = G.themes.length;
@@ -566,7 +577,7 @@ async function decryptJson(env, passphrase) {
     setBundle(raw);
     past = []; setDirty(false); hideToast();
     if ($('list').open) $('list').close();
-    S.pin = -1; S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
+    resetView(); S.pin = -1; S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
     S.shown = reduceMotion ? G.notes.length : 0;
     S.lastPanel = -1;
     setPlayLabel();
@@ -711,6 +722,7 @@ async function decryptJson(env, passphrase) {
   }
   function showOnMap(i) {
     $('list').close();
+    resetView();
     S.focus = null; S.pin = i; S.shown = G.notes.length; S.born = []; S.lastPanel = -1;
     canvas.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
   }
@@ -783,6 +795,7 @@ async function decryptJson(env, passphrase) {
     setBundle(next);
     if (!themeById.has(S.focus)) S.focus = null;
     S.shown = G.notes.length; S.born = []; S.playing = !reduceMotion; setPlayLabel();
+    if (pinId) resetView();
     S.pin = pinId ? G.notes.findIndex((n) => n.id === pinId) : -1;
     if ($('list').open) { if (themeById.has(listTheme.id)) { listTheme = themeById.get(listTheme.id); renderList(); } else $('list').close(); }
   }
@@ -884,7 +897,83 @@ async function decryptJson(env, passphrase) {
   const canvas = $('brain');
   canvas.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); S.mx = e.clientX - r.left; S.my = e.clientY - r.top; });
   canvas.addEventListener('mouseleave', () => { S.mx = null; S.hover = -1; });
+
+  // ---------- zoom and rotation ----------
+  const MAX_ZOOM = 10;
+  function setView(zoom, px, py) {
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    S.zoom = Math.max(1, Math.min(MAX_ZOOM, zoom));
+    if (S.zoom < 1.01) S.zoom = 1;
+    const lim = (S.zoom - 1) * 0.5; // the brain cannot be pushed out of sight, and is centred at 100%
+    S.px = Math.max(-lim * W, Math.min(lim * W, px));
+    S.py = Math.max(-lim * H, Math.min(lim * H, py));
+    $('zoom-reset').textContent = `${Math.round(S.zoom * 100)}%`;
+    $('ov-legend').hidden = S.zoom > 1;
+    $('zoom-out').disabled = S.zoom <= 1; $('zoom-in').disabled = S.zoom >= MAX_ZOOM;
+  }
+  function resetView() { S.tilt = 0.3; setView(1, 0, 0); }
+  // Keeps the point under (x, y) in place while the scale changes.
+  function zoomAt(factor, x = canvas.clientWidth / 2, y = canvas.clientHeight * 0.42) {
+    const z = Math.max(1, Math.min(MAX_ZOOM, S.zoom * factor)), k = z / S.zoom;
+    const ox = x - canvas.clientWidth / 2, oy = y - canvas.clientHeight * 0.42;
+    setView(z, ox - (ox - S.px) * k, oy - (oy - S.py) * k);
+  }
+  $('zoom-in').addEventListener('click', () => zoomAt(1.5));
+  $('zoom-out').addEventListener('click', () => zoomAt(1 / 1.5));
+  $('zoom-reset').addEventListener('click', resetView);
+  canvas.addEventListener('wheel', (e) => {
+    if (document.body.classList.contains('embed') && !e.ctrlKey) return; // let the host page scroll
+    if (e.deltaY > 0 && S.zoom <= 1 && !e.ctrlKey) return; // already at 100%: let the page scroll
+    e.preventDefault();
+    const box = canvas.getBoundingClientRect();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    zoomAt(Math.exp(-Math.max(-300, Math.min(300, dy)) * (e.ctrlKey ? 0.008 : 0.0018)), e.clientX - box.left, e.clientY - box.top);
+  }, { passive: false });
+
+  const touches = new Map();
+  let moved = 0, pinch = null;
+  const pinchState = () => {
+    const [a, b] = [...touches.values()], box = canvas.getBoundingClientRect();
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2 - box.left, y: (a.y + b.y) / 2 - box.top };
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    if (touches.size === 1) moved = 0;
+    pinch = touches.size === 2 ? pinchState() : null;
+    if (pinch) moved = 99;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const last = touches.get(e.pointerId);
+    if (!last) return;
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && touches.size === 2) {
+      const now = pinchState();
+      zoomAt(now.d / pinch.d, now.x, now.y);
+      setView(S.zoom, S.px + now.x - pinch.x, S.py + now.y - pinch.y);
+      pinch = now;
+      return;
+    }
+    if (touches.size !== 1) return;
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (moved < 5) return;
+    S.drag = true;
+    if (e.shiftKey) { setView(S.zoom, S.px + dx, S.py + dy); return; }
+    const k = 0.006 / Math.sqrt(S.zoom) / Math.sqrt(S.zoom); // same feel at every zoom level
+    S.ang += dx * k;
+    S.tilt = Math.max(-1.2, Math.min(1.2, S.tilt + dy * k));
+  });
+  const release = (e) => { touches.delete(e.pointerId); pinch = null; if (!touches.size) S.drag = false; };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  // Safari ignores touch-action for pinches that start on the canvas.
+  canvas.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  setView(1, 0, 0);
+
   canvas.addEventListener('click', () => {
+    if (moved >= 5) { moved = 0; return; } // end of a drag, not a click
     const n = G && S.hover >= 0 ? G.notes[S.hover] : null;
     S.pin = -1;
     if (!n) return;
@@ -902,7 +991,7 @@ async function decryptJson(env, passphrase) {
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const t = ts / 1000, N = G ? G.notes.length : 0;
-    if (!reduceMotion) S.ang += 0.0022;
+    if (!reduceMotion && !S.drag && S.zoom === 1) S.ang += 0.0022; // still while you look closely
 
     if (G && S.playing) {
       const step = Math.max(40, Math.min(220, 6000 / N));
@@ -912,8 +1001,8 @@ async function decryptJson(env, passphrase) {
     }
     updatePanels();
 
-    const ca = Math.cos(S.ang), sa = Math.sin(S.ang), ct = Math.cos(0.3), st = Math.sin(0.3);
-    const R = Math.min(W * 0.3, H * 0.33), cx = W / 2, cy = H * 0.42, by = H * 0.86;
+    const ca = Math.cos(S.ang), sa = Math.sin(S.ang), ct = Math.cos(S.tilt), st = Math.sin(S.tilt);
+    const Z = S.zoom, R = Math.min(W * 0.3, H * 0.33) * Z, cx = W / 2 + S.px, cy = H * 0.42 + S.py, by = cy + H * 0.44 * Z;
     const P = (p) => { const x1 = p[0] * ca - p[2] * sa, z1 = p[0] * sa + p[2] * ca, y1 = p[1] * ct - z1 * st, z2 = p[1] * st + z1 * ct, k = 3.4 / (3.4 + z2); return [cx + x1 * R * k, cy - y1 * R * k, z2, k]; };
     const depth = (z) => Math.max(0.15, Math.min(1, 0.6 - z * 0.4));
 
@@ -943,10 +1032,10 @@ async function decryptJson(env, passphrase) {
 
     const pr = []; for (let i = 0; i < S.shown; i++) pr.push(P(nodes[i]));
     let hov = -1, best = 18 * 18;
-    if (S.mx != null) pr.forEach((q, i) => { const d = (q[0] - S.mx) ** 2 + (q[1] - S.my) ** 2; if (d < best) { best = d; hov = i; } });
+    if (S.mx != null && !S.drag) pr.forEach((q, i) => { const d = (q[0] - S.mx) ** 2 + (q[1] - S.my) ** 2; if (d < best) { best = d; hov = i; } });
     S.hover = hov;
     if (hov < 0 && S.pin >= 0 && S.pin < pr.length) hov = S.pin;
-    canvas.style.cursor = S.hover >= 0 ? 'pointer' : 'crosshair';
+    canvas.style.cursor = S.drag ? 'grabbing' : S.hover >= 0 ? 'pointer' : 'grab';
     const focus = S.focus;
 
     // links
@@ -958,13 +1047,14 @@ async function decryptJson(env, passphrase) {
       if (hov >= 0) al = (i === hov || j === hov) ? 0.85 : 0.04;
       else if (focus) al = (ti === focus || tj === focus) ? 0.6 : 0.04;
       const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+      if (Z > 1 && hov < 0 && !focus) al /= Math.min(2, Math.sqrt(Z)); // fewer crossing lines up close
       g.globalAlpha = al * Math.min(1, (t - (S.born[j] ?? -9)) * 1.5);
       g.strokeStyle = themeById.get(ti).color;
       g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx + (mx - cx) * 0.35, my + (my - cy) * 0.35, B[0], B[1]); g.stroke();
     }
 
     // nodes
-    const base = N > 300 ? 1.6 : 2.6;
+    const base = N > 300 ? 1.6 : 2.6, grow = Math.min(2, Math.sqrt(Z)), seen = (q) => q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H;
     g.font = `11px ${MONO}`;
     const labels = [];
     for (let i = 0; i < pr.length; i++) {
@@ -973,21 +1063,24 @@ async function decryptJson(env, passphrase) {
       if (age < 0.9) { g.globalAlpha = 0.7 * (1 - age / 0.9); g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, by); g.lineTo(q[0], q[1]); g.stroke(); }
       if (age < 1.6) { g.globalAlpha = 1 - age / 1.6; g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.arc(q[0], q[1], 4 + age * 22, 0, Math.PI * 2); g.stroke(); }
       g.globalAlpha = dim ? 0.2 : depth(q[2]) * 0.5 + 0.5; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = dim ? 0 : 14;
-      g.beginPath(); g.arc(q[0], q[1], (base + 2.2 * q[3]) * (i === hov ? 1.6 : 1), 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
-      const label = i === hov || (focus && n.theme === focus && N <= 300) || (age < 2.6 && N <= 300);
-      if (!dim && label) labels.push([i === hov ? 99 : 3 - age + depth(q[2]), i]);
+      g.beginPath(); g.arc(q[0], q[1], (base + 2.2 * q[3]) * grow * (i === hov ? 1.6 : 1), 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+      const label = i === hov || (focus && n.theme === focus && N <= 300) || (age < 2.6 && N <= 300) || (Z >= 1.6 && seen(q));
+      if (!dim && label) labels.push([i === hov ? 99 : Math.max(-3, 3 - age) + depth(q[2]) * 2, i]);
     }
 
     // labels: most important first, skipped when they would cover one already drawn
-    const placed = [];
+    // The first boxes are the texts and buttons that sit on top of the map.
+    const placed = [[0, 0, 230, 58], [W - 110, 0, W, 72], [0, H - 88, 160, H - 34]], fit = Math.max(16, Math.floor((W * 0.55) / 6.8));
+    let drawn = 0;
     g.globalAlpha = 1; g.fillStyle = '#ece8ff';
     labels.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
     for (const [, i] of labels) {
-      if (placed.length >= 24) break;
-      const title = G.notes[i].title, text = title.length > 32 ? `${title.slice(0, 31).trimEnd()}…` : title;
+      if (drawn >= (Z >= 1.6 ? 60 : 24)) break;
+      const title = G.notes[i].title, max = Math.min(Z >= 2.5 ? 60 : 32, fit), text = title.length > max ? `${title.slice(0, max - 1).trimEnd()}…` : title;
       const q = pr[i], w = g.measureText(text).width, x = q[0] + 9 + w > W - 6 ? q[0] - 9 - w : q[0] + 9, y = q[1] - 7;
-      if (placed.some((p) => x < p[0] + p[2] + 8 && p[0] < x + w + 8 && Math.abs(y - p[1]) < 15)) continue;
-      placed.push([x, y, w]); g.fillText(text, x, y);
+      const box = [x, y - 11, x + w, y + 4];
+      if (x < 6 || box[2] > W - 4 || box[1] < 0 || y > H || placed.some((p) => box[0] < p[2] + 8 && p[0] < box[2] + 8 && box[1] < p[3] && p[1] < box[3])) continue;
+      placed.push(box); drawn++; g.fillText(text, x, y);
     }
 
     // tooltip
@@ -1003,7 +1096,7 @@ async function decryptJson(env, passphrase) {
     }
 
     // HUD bars
-    g.globalAlpha = 0.8; g.fillStyle = '#9b7dff';
+    g.globalAlpha = Math.max(0, 0.8 - (Z - 1) * 1.6); g.fillStyle = '#9b7dff';
     for (let i = 0; i < 16; i++) { const h = 8 + 26 * Math.abs(Math.sin(t * 1.3 + i * 0.7) * Math.cos(i * 1.7)); g.fillRect(W - 24 - (16 - i) * 7, H - 36 - h, 4, h); }
     g.globalAlpha = 1;
   }
