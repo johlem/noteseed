@@ -33,9 +33,26 @@ h1{margin:0;font:700 22px var(--sans);letter-spacing:-.01em}
 h2{margin:0;font:700 16px var(--sans)}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .ph small{color:var(--dim);font-size:11px}
-.theme{display:flex;flex-direction:column;gap:6px;width:100%;min-height:46px;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;color:var(--text);cursor:pointer;font:inherit}
-.theme:hover{border-color:rgba(182,156,255,.4)}
-.theme.on{background:rgba(182,156,255,.14)}
+.theme-card{display:flex;border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+.theme-card:hover{border-color:rgba(182,156,255,.4)}
+.theme-card.on{background:rgba(182,156,255,.14)}
+.theme{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;min-height:46px;text-align:left;background:transparent;border:0;padding:8px 10px;color:var(--text);cursor:pointer;font:inherit}
+.open{flex-shrink:0;min-width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.08);color:var(--accent);cursor:pointer;font:inherit;font-size:11px}
+.open:hover{background:rgba(182,156,255,.14);color:#d9ccff}
+.theme:focus-visible,.open:focus-visible{outline-offset:-2px}
+dialog{width:min(640px,calc(100vw - 28px));max-height:min(80vh,760px);padding:0;background:var(--panel);color:var(--text);border:1px solid rgba(182,156,255,.35);border-radius:12px}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(10,8,18,.78)}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 18px 10px}
+.dh h2{flex:1;min-width:0;overflow-wrap:anywhere}
+#list-filter{margin:0 18px 12px;background:#0a0812;border:1px solid rgba(182,156,255,.3);border-radius:6px;color:var(--text);padding:10px;font:inherit;min-height:44px}
+#list-filter:focus{outline:2px solid var(--accent);outline-offset:2px}
+#list-notes{list-style:none;margin:0;padding:0 18px 16px;overflow-y:auto}
+#list-notes li{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.06)}
+.note{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 4px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.note:hover{color:#d9ccff}
+.note small{color:var(--dim);font-size:11px}
+#list-notes a{color:var(--accent);flex-shrink:0;padding:14px 4px}
 .row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
 .sw{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px}
 .bar{display:block;width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:2px}
@@ -100,7 +117,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
 
 <div class="layout">
   <aside class="panel left" aria-label="Themes">
-    <div class="ph"><h2>Themes</h2><small>click to isolate</small></div>
+    <div class="ph"><h2>Themes</h2><small>isolate · open list</small></div>
     <div id="themes"></div>
     <p class="hint">Each note is a node. Notes that share a notion, or link to each other, are connected.</p>
   </aside>
@@ -137,6 +154,12 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     </div>
   </aside>
 </div>
+
+<dialog id="list" aria-labelledby="list-title">
+  <div class="dh"><i class="sw" id="list-sw" aria-hidden="true"></i><h2 id="list-title"></h2><button class="btn" type="button" id="list-close">Close</button></div>
+  <input type="search" id="list-filter" placeholder="Filter by title or notion" aria-label="Filter notes by title or notion">
+  <ul id="list-notes"></ul>
+</dialog>
 
 <footer>
   <div class="timeline">
@@ -191,7 +214,7 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   // ---------- state ----------
   let bundle = null, G = null, nodes = [], neighbors = [], themeById = new Map();
   let pending = null, gateMode = null;
-  const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, hover: -1, lastPanel: -1 };
+  const S = { shown: 0, focus: null, playing: true, born: [], lastAdd: 0, mx: null, my: null, ang: 0.6, hover: -1, pin: -1, lastPanel: -1 };
 
   function layout() {
     const k = G.themes.length;
@@ -221,7 +244,8 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     $('st-themes').textContent = G.themes.length;
     $('timeline').max = G.notes.length;
     buildThemeButtons();
-    S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
+    if ($('list').open) $('list').close();
+    S.pin = -1; S.focus = null; S.born = []; S.lastAdd = 0; S.playing = !reduceMotion;
     S.shown = reduceMotion ? G.notes.length : 0;
     S.lastPanel = -1;
     setPlayLabel();
@@ -322,11 +346,51 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
       const bar = make('span', 'bar'); const fill = make('i'); fill.style.background = t.color; fill.style.width = '0%'; bar.append(fill);
       b.append(row, bar);
       b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => { S.focus = S.focus === t.id ? null : t.id; S.lastPanel = -1; });
-      box.append(b);
-      return { t, b, count, fill, maxCount };
+      b.addEventListener('click', () => { S.focus = S.focus === t.id ? null : t.id; S.pin = -1; S.lastPanel = -1; });
+      const open = make('button', 'open', 'Open'); open.type = 'button';
+      open.setAttribute('aria-label', `Open all notes: ${t.name}`);
+      open.addEventListener('click', () => openList(t));
+      const card = make('div', 'theme-card'); card.append(b, open); box.append(card);
+      return { t, b, card, count, fill, maxCount };
     });
   }
+
+  // ---------- all notes of one theme (whatever the timeline shows) ----------
+  const safeUrl = (u) => (u && /^(https?:\/\/|\/|\.\/|\.\.\/)/.test(u) ? u : null);
+  let listTheme = null;
+  function openList(t) {
+    listTheme = t;
+    $('list-sw').style.background = t.color;
+    $('list-filter').value = '';
+    renderList();
+    $('list').showModal();
+    $('list-notes').scrollTop = 0;
+  }
+  function renderList() {
+    const all = G.notes.map((n, i) => [n, i]).filter(([n]) => n.theme === listTheme.id).reverse();
+    const q = $('list-filter').value.trim().toLowerCase();
+    const found = all.filter(([n]) => [n.title, ...n.notions].some((x) => x.toLowerCase().includes(q)));
+    $('list-title').textContent = `${listTheme.name} · ${q ? `${found.length} of ${all.length}` : all.length} ${all.length === 1 ? 'note' : 'notes'}`;
+    $('list-notes').replaceChildren(...found.map(([n, i]) => {
+      const li = make('li');
+      const b = make('button', 'note'); b.type = 'button'; b.title = 'Show on the map';
+      b.append(make('span', null, n.title), make('small', null, [n.date, ...n.notions].join(' · ')));
+      b.addEventListener('click', () => showOnMap(i));
+      li.append(b);
+      const url = safeUrl(n.url);
+      if (url) { const a = make('a', null, 'Read ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `Read: ${n.title}`); li.append(a); }
+      return li;
+    }));
+    if (!found.length) $('list-notes').append(make('li', 'hint', 'No note matches this filter.'));
+  }
+  function showOnMap(i) {
+    $('list').close();
+    S.focus = null; S.pin = i; S.shown = G.notes.length; S.born = []; S.lastPanel = -1;
+    canvas.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  $('list-filter').addEventListener('input', renderList);
+  $('list-close').addEventListener('click', () => $('list').close());
+  $('list').addEventListener('click', (e) => { if (e.target === $('list')) $('list').close(); });
 
   function updatePanels() {
     if (!G || S.lastPanel === S.shown + (S.focus ? '|' + S.focus : '')) return;
@@ -339,11 +403,11 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     $('st-date').textContent = vis.length ? vis[vis.length - 1].date : '—';
     $('timeline').value = S.shown;
     $('tl-label').textContent = vis.length ? `${vis[0].date} → ${vis[vis.length - 1].date}` : '—';
-    themeButtons.forEach(({ t, b, count, fill, maxCount }) => {
+    themeButtons.forEach(({ t, b, card, count, fill, maxCount }) => {
       const c = vis.filter((n) => n.theme === t.id).length;
       count.textContent = c; fill.style.width = `${Math.round((c / maxCount) * 100)}%`;
-      b.classList.toggle('on', S.focus === t.id); b.setAttribute('aria-pressed', String(S.focus === t.id));
-      b.style.borderColor = S.focus === t.id ? t.color : '';
+      card.classList.toggle('on', S.focus === t.id); b.setAttribute('aria-pressed', String(S.focus === t.id));
+      card.style.borderColor = S.focus === t.id ? t.color : '';
     });
     const j = $('journal'); j.replaceChildren();
     vis.slice(-6).reverse().forEach((n) => {
@@ -367,15 +431,16 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
   // ---------- controls ----------
   const setPlayLabel = () => { $('play').textContent = S.playing ? '❚❚ Pause' : '▶ Play'; };
   $('play').addEventListener('click', () => { S.playing = !S.playing; setPlayLabel(); });
-  $('replay').addEventListener('click', () => { if (!G) return; S.shown = 0; S.born = []; S.lastAdd = 0; S.playing = true; setPlayLabel(); });
-  $('timeline').addEventListener('input', (e) => { S.shown = Number(e.target.value); S.born = []; S.playing = false; setPlayLabel(); });
+  $('replay').addEventListener('click', () => { if (!G) return; S.pin = -1; S.shown = 0; S.born = []; S.lastAdd = 0; S.playing = true; setPlayLabel(); });
+  $('timeline').addEventListener('input', (e) => { S.pin = -1; S.shown = Number(e.target.value); S.born = []; S.playing = false; setPlayLabel(); });
 
   const canvas = $('brain');
   canvas.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); S.mx = e.clientX - r.left; S.my = e.clientY - r.top; });
   canvas.addEventListener('mouseleave', () => { S.mx = null; S.hover = -1; });
   canvas.addEventListener('click', () => {
     const n = G && S.hover >= 0 ? G.notes[S.hover] : null;
-    if (n && n.url && /^(https?:\/\/|\/|\.\/|\.\.\/)/.test(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
+    S.pin = -1;
+    if (n && safeUrl(n.url)) window.open(n.url, '_blank', 'noopener,noreferrer');
   });
 
   // ---------- drawing ----------
@@ -431,7 +496,8 @@ body.embed .stage{height:100vh;border:0;border-radius:0}
     let hov = -1, best = 18 * 18;
     if (S.mx != null) pr.forEach((q, i) => { const d = (q[0] - S.mx) ** 2 + (q[1] - S.my) ** 2; if (d < best) { best = d; hov = i; } });
     S.hover = hov;
-    canvas.style.cursor = hov >= 0 && G.notes[hov].url ? 'pointer' : 'crosshair';
+    if (hov < 0 && S.pin >= 0 && S.pin < pr.length) hov = S.pin;
+    canvas.style.cursor = S.hover >= 0 && G.notes[S.hover].url ? 'pointer' : 'crosshair';
     const focus = S.focus;
 
     // links

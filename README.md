@@ -11,6 +11,8 @@ notes that share an idea are linked, and the brain grows note by note in the ord
   in the page, on your device.
 - **One static page, no server, no network.** The viewer is a single HTML file with a strict
   Content-Security-Policy: it cannot load or send anything.
+- **Browse by theme.** Isolate a theme on the map, or open the full list of its notes, filter it, and
+  click a note to find it on the map.
 - **No dependencies.** Node 18+ and nothing else.
 
 ## Quick start
