@@ -3,7 +3,6 @@
 // so nothing in a note can become live HTML. HTML tags in notes are dropped, their text kept.
 // Every repetition below is bounded: notes come from untrusted files.
 
-const MD_TAGS = /(`[^`]{1,500}`)|<!--[\s\S]{0,2000}?-->|<\/?[a-zA-Z][^<>]{0,500}>/g;
 const MD_ENTITIES = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#39;': "'", '&nbsp;': '\u00a0' };
 const MD_INLINE = new RegExp([
   '\\\\([\\\\`*_{}\\[\\]()#+.!|=>-])', //                                   1 escaped character
@@ -12,15 +11,18 @@ const MD_INLINE = new RegExp([
   '(!?)\\[([^\\]]{0,500})\\]\\(([^()\\s]{1,2000})(?:\\s"[^"]{0,300}")?\\)', //   5 image mark, 6 label, 7 address
   '\\*\\*((?:(?!\\*\\*)[^]){1,1000})\\*\\*', //                              8 strong
   '==((?:(?!==)[^]){1,1000})==', //                                          9 highlight
-  '(?<![\\p{L}\\p{N}*])\\*(?![\\s*])([^*]{1,1000})\\*(?!\\*)', //           10 emphasis
-  '(?<![\\p{L}\\p{N}_])_(?![\\s_])([^_]{1,1000})_(?![\\p{L}\\p{N}_])', //   11 emphasis
+  '(?<![\\p{L}\\p{N}*])\\*(?![\\s*]|<\\/)([^*]{1,1000})\\*(?!\\*)', //           10 emphasis
+  '(?<![\\p{L}\\p{N}_])_(?![\\s_]|<\\/)([^_]{1,1000})_(?![\\p{L}\\p{N}_])', //   11 emphasis
   '(https?:\\/\\/[^\\s<>()"\'`|]{1,2000})', //                              12 bare address
-].join('|'), 'gu');
+  '(<br\\s?\\/?>)', //                                                     13 line break
+  '<!--[^]{0,2000}?-->|<\\/?[a-zA-Z][^<>]{0,500}>', //                       any other tag or comment: skipped
+].join('|'), 'giu');
 
 const mdText = (s) => s.replace(/&(?:lt|gt|amp|quot|nbsp|#39);/g, (m) => MD_ENTITIES[m]);
 
-function mdInline(source, depth = 0) {
-  const text = depth ? source : source.replace(/<br\s?\/?>/gi, '\n').replace(MD_TAGS, (m, code) => code || '');
+// Tags are recognised while reading, like any other mark, and simply not added to the tree. Nothing is
+// cut out of the text first, so the pieces around a tag can never join up and form a new one.
+function mdInline(text, depth = 0) {
   const out = [];
   const push = (s) => { if (s) out.push({ t: 'text', v: mdText(s) }); };
   const inner = (s) => (depth < 4 ? mdInline(s, depth + 1) : [{ t: 'text', v: mdText(s) }]);
@@ -41,7 +43,7 @@ function mdInline(source, depth = 0) {
       const href = m[12].replace(/[.,;:!?]+$/, '');
       out.push({ t: 'link', href, c: [{ t: 'text', v: href }] });
       push(m[12].slice(href.length));
-    }
+    } else if (m[13]) out.push({ t: 'text', v: '\n' });
   }
   push(text.slice(last));
   return out;

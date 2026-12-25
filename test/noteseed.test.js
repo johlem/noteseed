@@ -155,3 +155,14 @@ test('markdown view: hostile text stays fast', () => {
     assert.ok(Date.now() - t < 3000, `${JSON.stringify(s)} took ${Date.now() - t} ms`);
   }
 });
+
+test('markdown view: split tags cannot join into a new one', () => {
+  const show = (src) => { const flat = (c) => c.map((x) => x.v ?? flat(x.c)).join(''); return parseMarkdown(src).map((b) => flat(b.c)).join('|'); };
+  for (const src of ['a <scr<script>ipt>x</scr</script>ipt> b', 'a <im<b>g src=x onerror=y> b', '<<b>svg/onload=x>', '<!-<!-- x -->- y -->', '**<scr<b>ipt>x**']) {
+    const tree = parseMarkdown(src);
+    // Whatever text is left is only ever text: the tree has no node type for HTML.
+    const types = new Set(); const walk = (c) => c.forEach((x) => { types.add(x.t); if (x.c) walk(x.c); }); walk(tree);
+    assert.ok([...types].every((t) => ['p', 'text', 'strong'].includes(t)), src);
+  }
+  assert.equal(show('x <span title="https://a.b/c_d_e">ok</span> <b>*it*</b><br>y 1 < 2'), 'x ok it\ny 1 < 2');
+});
